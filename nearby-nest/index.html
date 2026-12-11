@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nearby Nest: Wi-Fi File Share</title>
+<meta name="description" content="Send files, folders and text between Android phones and Windows PCs on the same Wi-Fi. Pair once with a PIN; encrypted, no cloud, no account.">
+<meta property="og:title" content="Nearby Nest: Wi-Fi File Share">
+<meta property="og:description" content="Send files between your phone and PC over Wi-Fi. No cables, no cloud.">
+<meta property="og:image" content="https://ikramarshad.github.io/nearby-nest/assets/windows.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f8f82">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f8f7;--paper-2:#e8f2f0;--ink:#15201f;--muted:#55635f;--rule:#d5e3e0;--card:#ffffff;
+  --teal:#1f8f82;--teal-ink:#17766b;--deep:#10302c;
+  --serif:"Fraunces",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0f1716;--paper-2:#14201e;--ink:#e8f0ee;--muted:#9fb1ac;--rule:#24332f;--card:#16211f;
+  --teal:#2bb3a3;--teal-ink:#6cd3c4;--deep:#0b1312;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal-ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-ink);font-weight:600;margin:0 0 10px}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none}
+nav .brand img{width:32px;height:32px;border-radius:8px}
+nav .links{margin-left:auto;display:flex;gap:18px;font-size:.92rem}
+nav .links a{color:var(--muted);text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+@media (max-width:560px){nav .links a:not(:first-child):not(:last-child){display:none}}
+
+/* hero: Wi-Fi rings */
+.hero{border-bottom:1px solid var(--rule);background:
+  radial-gradient(circle at 85% 110%,transparent 0 140px,color-mix(in srgb,var(--teal) 16%,transparent) 141px 142px,transparent 143px 230px,color-mix(in srgb,var(--teal) 12%,transparent) 231px 232px,transparent 233px 330px,color-mix(in srgb,var(--teal) 8%,transparent) 331px 332px,transparent 333px),var(--paper-2)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem)}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:32em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;flex-direction:column;padding:11px 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:.98rem;line-height:1.3}
+.btn small{font-weight:400;font-size:.8rem;opacity:.85}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.ghost{border:1.5px solid var(--rule);color:var(--ink);background:var(--card)}
+.btn[aria-disabled="true"]{cursor:default;background:color-mix(in srgb,var(--teal) 16%,var(--card));color:var(--teal-ink);border:1.5px dashed color-mix(in srgb,var(--teal) 45%,transparent)}
+.note{font-size:.88rem;color:var(--muted);margin-top:14px;max-width:34em}
+.devices{position:relative;height:440px}
+.devices img{position:absolute;box-shadow:0 24px 50px -18px rgba(0,30,25,.5)}
+.devices .pc{width:470px;right:60px;top:40px;border-radius:12px}
+.devices .phone{width:180px;right:0;top:110px;border-radius:20px}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:36px}
+  .devices{height:auto;display:grid;grid-template-columns:2.4fr 1fr;gap:14px;align-items:center}
+  .devices img{position:static;width:100% !important}
+}
+
+section{padding:72px 0}
+.head{max-width:640px;margin-bottom:32px}
+.head h2{font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.head p{color:var(--muted);margin:12px 0 0}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.f{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px}
+.f .ic{width:42px;height:42px;border-radius:11px;background:color-mix(in srgb,var(--teal) 14%,transparent);display:grid;place-items:center;margin-bottom:14px}
+.f .ic svg{width:22px;height:22px;stroke:var(--teal-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font-size:1.2rem;margin-bottom:6px}
+.f p{margin:0;color:var(--muted);font-size:.96rem}
+
+.steps{background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.steps ol{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (max-width:760px){.steps ol{grid-template-columns:1fr}}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px 22px 20px 64px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.steps code{font-size:.9em}
+
+.faq details{border-bottom:1px solid var(--rule);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin:10px 0 0}
+
+.slate{background:var(--deep);color:#e3efec}
+.slate .eyebrow{color:#8fe0d4}
+.slate .head p{color:#b8cbc6}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px;padding:0;margin:0;list-style:none}
+@media (max-width:640px){.checks{grid-template-columns:1fr}}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li svg{flex:none;width:22px;height:22px;stroke:#8fe0d4;fill:none;stroke-width:2.2;margin-top:2px}
+.slate a{color:#8fe0d4}
+
+footer{border-top:1px solid var(--rule);padding:28px 0;font-size:.9rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body id="top">
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="">Nearby Nest</a>
+  <div class="links"><a href="../">All apps</a><a href="#features">Features</a><a href="#start">Get started</a><a href="#help">Help</a><a href="privacy.html">Privacy</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Wi-Fi File Share · Android &amp; Windows</p>
+    <h1>Send files between your phone and PC. No cables, no cloud.</h1>
+    <p class="lead">Nearby Nest moves files, folders and text between Android phones and Windows PCs on the same Wi-Fi. Pair once with a PIN; after that, every transfer is encrypted and goes straight from one device to the other.</p>
+    <div class="cta">
+      <a class="btn primary" aria-disabled="true">Google Play<small>Coming soon for Android</small></a>
+      <a class="btn ghost" href="https://github.com/ikramarshad/Nearby_Nest/releases/latest">Download for Windows<small>Windows 10 and 11, 64-bit</small></a>
+    </div>
+    <p class="note">The Windows app is free. The Android app on Google Play is free and shows a few ads; see the <a href="privacy.html">privacy policy</a>.</p>
+  </div>
+  <div class="devices">
+    <img class="pc" src="assets/windows.webp" alt="Nearby Nest on Windows: paired phones and a folder of photos arriving" width="1200" height="733">
+    <img class="phone" src="assets/android.webp" alt="Nearby Nest on Android: ready to receive and paired devices" width="540" height="916">
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <div class="head"><p class="eyebrow">What it does</p><h2>Fast, exact and private.</h2></div>
+  <div class="grid">
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></svg></div><h3>Finds your devices</h3><p>Phones and PCs on the same Wi-Fi show up by themselves. No accounts, no sign-in.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>PIN pairing</h3><p>Pair once with a 6-digit PIN. After that, devices only talk to the exact device you paired with.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div><h3>Exact copies</h3><p>Every file is checked with SHA-256. A transfer only shows as done after the receiver has verified it.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div><h3>Fast</h3><p>Large blocks over up to 4 parallel encrypted connections, so one transfer can use your Wi-Fi's full speed.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div><h3>Resume, never overwrite</h3><p>Dropped transfers pick up where they stopped. Existing files are never replaced; duplicates become “name (1)”.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="12" height="9" rx="1.5"/><rect x="16" y="9" width="5" height="10" rx="1.5"/><path d="M6 18h6"/></svg></div><h3>Works every way</h3><p>Android to Windows, Android to Android and Windows to Windows. Text and clipboard too.</p></div>
+  </div>
+</div></section>
+
+<section class="steps" id="start"><div class="wrap">
+  <div class="head"><p class="eyebrow">Get started</p><h2>Ready in a minute.</h2></div>
+  <ol>
+    <li><b>Windows:</b> download the zip, extract it to a folder you keep, and run <code>NearbyNest.exe</code>. No install needed. Allow the firewall prompt once so your phone can reach the PC.</li>
+    <li><b>Android:</b> install Nearby Nest on your phone and allow notifications and nearby Wi-Fi devices when asked.</li>
+    <li>Put both devices on the same Wi-Fi, tap <b>Pair</b> on one and type the PIN the other one shows.</li>
+    <li>Send: tap a paired device on the phone, use Android's share sheet, drop files on a device card on Windows, or right-click files in Explorer and choose <b>Send to phone</b>.</li>
+  </ol>
+</div></section>
+
+<section class="faq" id="help"><div class="wrap">
+  <div class="head"><p class="eyebrow">Help</p><h2>Common questions</h2></div>
+  <details><summary>A device says “not on this network right now”.</summary><p>Both devices must be on the same Wi-Fi. Guest networks and “client isolation” on some routers stop devices from seeing each other. On Android, turn on <b>Ready to receive</b> so the phone stays reachable in the background.</p></details>
+  <details><summary>The PC can't be found.</summary><p>Allow the firewall rule when the Windows app asks, or run the app again and accept the prompt.</p></details>
+  <details><summary>Windows warns before running the app.</summary><p>The app isn't code-signed yet, so SmartScreen may warn. Choose <b>More info</b>, then <b>Run anyway</b>.</p></details>
+  <details><summary>Where do received files go?</summary><p><code>Download/NearbyNest</code> on Android and <code>Downloads\NearbyNest</code> on Windows. You can change the folder in Settings.</p></details>
+  <details><summary>How do I remove old devices?</summary><p>Settings shows when each paired device was last seen. Remove one, or use <b>Remove all offline devices</b>.</p></details>
+</div></section>
+
+<section class="slate" id="privacy"><div class="wrap">
+  <div class="head"><p class="eyebrow">Privacy</p><h2>Your files never leave your network.</h2><p>Nearby Nest has no servers and no account. Files go directly between your own devices.</p></div>
+  <ul class="checks">
+    <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Transfers are encrypted end to end between paired devices.</li>
+    <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>No cloud upload, no file size limits from a server.</li>
+    <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>No sign-up, no email, no phone number.</li>
+    <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Ads in the Google Play version come from Google AdMob; you choose your consent in Settings › Privacy choices.</li>
+  </ul>
+  <p style="margin-top:28px;color:#b8cbc6;font-size:.95rem"><a href="privacy.html">Read the privacy policy</a> · Questions: <a href="mailto:cybertech432@gmail.com">cybertech432@gmail.com</a></p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Ikram Arshad · <a href="../">More apps</a></span>
+  <span><a href="privacy.html">Privacy</a> · <a href="mailto:cybertech432@gmail.com">cybertech432@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
