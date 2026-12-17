@@ -57,6 +57,9 @@ nav .links a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:.98rem}
 .btn.primary{background:var(--red);color:#fff}
 .btn.ghost{border:1.5px solid var(--rule);color:var(--ink);background:var(--card)}
+.btn.play{background:#111;color:#fff;padding:9px 18px;line-height:1.1}
+.btn.play span{display:flex;flex-direction:column;font-size:1.1rem}
+.btn.play small{font-size:.62rem;font-weight:500;letter-spacing:.06em;opacity:.85}
 .soon{font-size:.85rem;color:var(--muted);margin-top:14px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
 .pills li{background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:5px 12px;font-size:.85rem}
@@ -137,14 +140,15 @@ footer a{color:var(--muted)}
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <p class="eyebrow">For Android · Version 2.2.2</p>
+    <p class="eyebrow">For Android · Version 2.2.4</p>
     <h1>Your daily money book, in your pocket.<span class="ur" lang="ur" dir="rtl">اپنا کھاتہ: خرچہ اور ادھار</span></h1>
     <p class="lead">Write down every expense, income and udhaar in a few taps. Always know how much cash is in your pocket and how much is in your bank or wallet.</p>
     <div class="cta">
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d26a" d="M3.6 2.3 13.5 12l-9.9 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffc107" d="m16.8 8.7-3.3 3.3 3.3 3.3 3.8-2.2c1-.6 1-1.6 0-2.2z"/><path fill="#ff3d44" d="M13.5 12 3.6 21.7c.3.2.8.2 1.2 0l12-6.4z"/><path fill="#00b4ff" d="M13.5 12 16.8 8.7l-12-6.4c-.4-.2-.9-.2-1.2 0z"/></svg><span><small>GET IT ON</small>Google Play</span></a>
       <a class="btn primary" href="#video"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>Watch the video</a>
       <a class="btn ghost" href="#screens">See the app</a>
     </div>
-    <p class="soon">Coming soon on Google Play. Free, with ads.</p>
+    <p class="soon">Free on Google Play, with ads.</p>
     <ul class="pills"><li>Works offline</li><li>No account</li><li>English · Roman Urdu · اردو</li><li>Any currency</li></ul>
   </div>
   <div class="phones" aria-hidden="true">
@@ -212,9 +216,9 @@ footer a{color:var(--muted)}
 
 <section class="closing"><div class="wrap">
   <img src="../img/icon.png" alt="Apna Khata icon" width="256" height="256">
-  <h2>Coming soon on Google Play</h2>
-  <p>Apna Khata is in testing now. Questions or ideas? We'd love to hear from you.</p>
-  <div class="cta"><a class="btn primary" href="mailto:cybertech432@gmail.com">Email us</a><a class="btn ghost" href="../privacy.html">Privacy policy</a></div>
+  <h2>Get it on Google Play</h2>
+  <p>Apna Khata is free on Google Play. Questions or ideas? We'd love to hear from you.</p>
+  <div class="cta"><a class="btn play" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d26a" d="M3.6 2.3 13.5 12l-9.9 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffc107" d="m16.8 8.7-3.3 3.3 3.3 3.3 3.8-2.2c1-.6 1-1.6 0-2.2z"/><path fill="#ff3d44" d="M13.5 12 3.6 21.7c.3.2.8.2 1.2 0l12-6.4z"/><path fill="#00b4ff" d="M13.5 12 16.8 8.7l-12-6.4c-.4-.2-.9-.2-1.2 0z"/></svg><span><small>GET IT ON</small>Google Play</span></a><a class="btn primary" href="mailto:cybertech432@gmail.com">Email us</a><a class="btn ghost" href="../privacy.html">Privacy policy</a></div>
 </div></section>
 
 <footer><div class="wrap">
