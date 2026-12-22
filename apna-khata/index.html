@@ -1,315 +1,319 @@
 <!doctype html>
-<html lang="en">
+<html lang="ur-Latn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Apna Khata: Hisab &amp; Udhar Book</title>
-<meta name="description" content="Apna Khata is a simple, private daily khata for expenses, cash and udhaar. Urdu, Roman Urdu, English, Arabic, Hindi and Turkish. Offline, no account, records stay on your phone.">
+<meta name="description" content="Kharcha, aamdani aur udhaar ka hisaab, apne phone mein. Free Android app: offline, no account, records stay on your phone. Urdu, Roman Urdu, English, Arabic, Hindi, Turkish.">
 <meta property="og:title" content="Apna Khata: Hisab &amp; Udhar Book">
-<meta property="og:description" content="Your daily money book for Android. Offline, no account, records stay on your phone.">
+<meta property="og:description" content="Udhaar yaad rakhna ab aapka kaam nahi. Free on Google Play. Offline, no account.">
 <meta property="og:image" content="https://ikramarshad.github.io/img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#8f1d17">
+<meta name="theme-color" content="#0f6b45">
 <link rel="icon" href="../img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#f7f1e4;--paper-2:#efe6d3;--ink:#1f1b16;--muted:#6a6052;--rule:#e2d6bf;
-  --red:#8f1d17;--red-ink:#b3261e;--card:#fffdf8;--slate:#1d2a24;--chalk:#f4efe2;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+:root{--paper:#f6f1e6;--card:#fffdf8;--ink:#1b2a22;--muted:#5d6a62;--rule:#e3dccb;--sabz:#0f6b45;--mint:#e4f2ea;--red:#b3261e;--serif:"Fraunces",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--ur:"Noto Nastaliq Urdu",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);padding-bottom:84px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* Urdu mode */
+html[lang=ur] body{font-family:var(--ur);line-height:2.1}
+html[lang=ur] h1,html[lang=ur] h2:not(.name),html[lang=ur] h3{font-family:var(--ur);font-weight:600;line-height:1.75}
+html[lang=ur] h1{font-size:clamp(1.9rem,5.6vw,3rem)}
+html[lang=ur] .eyebrow{letter-spacing:0;font-size:.9rem}
+html[lang=ur] .hide-ur{display:none}
+/* bar */
+.bar{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;gap:10px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;direction:ltr;min-width:0}
+.brand img{width:36px;height:36px;border-radius:9px;flex:none}
+.brand b{font:700 1.08rem/1.1 var(--serif);white-space:nowrap}
+.brand b small{font:600 1.08rem/1.1 var(--serif);color:var(--sabz)}
+@media(max-width:560px){.brand b small{display:block;font:600 .8rem/1.2 var(--sans);margin-top:2px}.brand b small .c{display:none}}
+.lang{margin-inline-start:auto;display:flex;gap:2px;background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:3px;direction:ltr;flex:none}
+.lang button{border:0;background:none;font:500 .8rem var(--sans);padding:4px 10px;border-radius:99px;color:var(--muted);cursor:pointer}
+.lang button.u{font-family:var(--ur);font-size:.85rem;line-height:1.3;padding:2px 10px 6px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:400px){.lang button{padding:4px 7px}.lang button.u{padding:2px 7px 6px}}
+.install{display:inline-flex;align-items:center;justify-content:center;background:var(--sabz);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:9px 16px;white-space:nowrap}
+.bar .install{display:none}
+@media(min-width:860px){.bar .install{display:inline-flex}}
+/* play button */
+.play{display:flex;align-items:center;justify-content:center;gap:12px;background:#111;color:#fff;text-decoration:none;border-radius:14px;padding:13px 22px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);direction:ltr;font-family:var(--sans)}
+.play svg{width:30px;height:30px;flex:none}
+.play span{display:flex;flex-direction:column;line-height:1.05;font-size:1.35rem;font-weight:600}
+.play small{font-size:.66rem;letter-spacing:.08em;font-weight:500;opacity:.85}
+/* hero */
+.hero{background:radial-gradient(120% 70% at 80% 0,#dcefe4 0,transparent 60%),repeating-linear-gradient(var(--paper) 0 31px,var(--rule) 31px 32px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:40px;padding-bottom:44px}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--mint);color:var(--sabz);font-weight:600;font-size:.82rem;border-radius:99px;padding:5px 12px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.2rem,6.4vw,3.6rem);line-height:1.04;margin:14px 0 10px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--sabz)}
+.tagline{font-family:var(--ur);direction:rtl;font-size:1.25rem;color:var(--red);margin:0 0 6px;line-height:2}
+.lead{font-size:1.1rem;color:var(--muted);margin:0 0 22px;max-width:30em}
+.ctas{max-width:360px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 16px;margin:16px 0 0;padding:0;list-style:none;font-size:.95rem;font-weight:500}
+.trust li::before{content:"✓ ";color:var(--sabz);font-weight:700}
+.stage{position:relative;height:560px;direction:ltr}
+.phone{position:absolute;width:250px;aspect-ratio:1024/2220;border-radius:34px;border:9px solid #141a17;background:#141a17;overflow:hidden;box-shadow:0 30px 60px -24px rgba(20,40,30,.55)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.stage .p1{left:8%;top:40px;transform:rotate(-5deg)}
+.stage .p2{right:4%;top:0;transform:rotate(4deg);z-index:2}
+.bubble{position:absolute;z-index:3;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:8px 14px;font-weight:600;box-shadow:0 14px 30px -16px rgba(0,0,0,.35);font-size:.95rem;line-height:1.45}
+.bubble small{display:block;color:var(--muted);font-weight:500;font-size:.78rem}
+html[lang=ur] .bubble{direction:rtl;line-height:1.9}
+.b1{left:0;bottom:70px}.b2{right:0;bottom:20px;color:var(--sabz)}
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:26px}
+  .ctas{max-width:none}
+  .stage{height:430px;max-width:380px;width:100%;margin:6px auto 0}
+  .phone{width:190px;border-width:7px;border-radius:28px}
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#16130f;--paper-2:#1e1a15;--ink:#f2ece3;--muted:#b3a794;--rule:#352e25;
-  --red:#a8261d;--red-ink:#ff8a80;--card:#211c17;--slate:#121c18;
-}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--red-ink)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
-.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);font-weight:600;margin:0 0 10px}
-
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
-nav .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none}
-nav .brand img{width:32px;height:32px;border-radius:8px}
-nav .links{margin-left:auto;display:flex;gap:18px;font-size:.92rem}
-nav .links a{color:var(--muted);text-decoration:none}
-nav .links a:hover{color:var(--ink)}
-@media (max-width:560px){nav .links a:not(:first-child):not(:last-child){display:none}}
-
-/* hero: ruled ledger paper */
-.hero{background:
-  linear-gradient(90deg,transparent 0 46px,color-mix(in srgb,var(--red-ink) 35%,transparent) 46px 47px,transparent 47px),
-  repeating-linear-gradient(var(--paper) 0 31px,var(--rule) 31px 32px);
-  border-bottom:1px solid var(--rule)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
-.hero h1{font-size:clamp(2.3rem,5.4vw,3.8rem)}
-.hero h1 .ur{display:block;font-family:"Noto Nastaliq Urdu",serif;font-weight:500;font-size:.62em;color:var(--red-ink);margin-top:14px;line-height:1.9}
-.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:18px 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:.98rem}
-.btn.primary{background:var(--red);color:#fff}
-.btn.ghost{border:1.5px solid var(--rule);color:var(--ink);background:var(--card)}
-.btn.play{background:#111;color:#fff;padding:9px 18px;line-height:1.1}
-.btn.play span{display:flex;flex-direction:column;font-size:1.1rem}
-.btn.play small{font-size:.62rem;font-weight:500;letter-spacing:.06em;opacity:.85}
-.soon{font-size:.85rem;color:var(--muted);margin-top:14px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
-.pills li{background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:5px 12px;font-size:.85rem}
-.phones{position:relative;height:520px}
-.phones img{position:absolute;width:250px;border-radius:22px;box-shadow:0 24px 50px -18px rgba(40,20,0,.45)}
-.phones img:nth-child(1){right:150px;top:30px;transform:rotate(-6deg)}
-.phones img:nth-child(2){right:10px;top:0;transform:rotate(4deg)}
-@media (max-width:860px){
-  .hero{background:repeating-linear-gradient(var(--paper) 0 31px,var(--rule) 31px 32px)}
-  .hero .wrap{grid-template-columns:1fr;padding-top:36px}
-  .phones{height:400px;max-width:400px;margin:0 auto;width:100%}
-  .phones img{width:190px}
-  .phones img:nth-child(1){left:10px;right:auto}
-  .phones img:nth-child(2){right:10px}
-}
-
-/* install helpers */
-.btn.install{background:#01875f;color:#fff;padding:8px 16px;border-radius:10px;font-size:.92rem;margin-left:4px}
-.hero .ur-cta{display:none}
-.dock{display:none}
-@media (max-width:860px){
-  nav .links{display:none}
-  nav .btn.install{margin-left:auto}
-  .hero .cta .btn.play{width:100%;justify-content:center;padding:14px 18px;font-size:1.05rem}
-  .hero .cta .btn.play span{font-size:1.3rem}
-  .hero .cta .btn.play svg{width:28px;height:28px}
-  .hero .ur-cta{display:block;text-align:center;font-family:'Noto Nastaliq Urdu',serif;color:var(--ink);font-size:1.05rem;margin:10px 0 0;line-height:2}
-  .hero .soon{text-align:center}
-  .dock{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--rule);box-shadow:0 -8px 24px -12px rgba(40,20,0,.35);transform:translateY(110%);transition:transform .25s}
-  .dock.on{transform:none}
-  .dock img{width:44px;height:44px;border-radius:11px}
-  .dock b{display:block;font-size:.98rem;color:var(--ink)}
-  .dock small{display:block;font-size:.78rem;color:var(--muted)}
-  .dock .btn.install{margin-left:auto;padding:12px 22px;font-size:1rem}
-  body{padding-bottom:84px}
-}
-
-section{padding:72px 0}
-.head{max-width:640px;margin-bottom:32px}
-.head h2{font-size:clamp(1.8rem,3.6vw,2.5rem)}
-.head p{color:var(--muted);margin:12px 0 0}
-
-/* video */
-.video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(40,20,0,.5);cursor:pointer;border:0;padding:0;width:100%}
-.video img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.video:hover img{transform:scale(1.02)}
-.video .play{position:absolute;right:22px;bottom:22px;width:76px;height:76px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.video .play svg{width:34px;height:34px;margin-left:5px;fill:#fff}
-.news{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-.newlist{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.newlist li{padding-left:28px;position:relative;color:var(--muted)}
-.newlist li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--red)}
-.newlist b{color:var(--ink)}
-.video.reel{aspect-ratio:9/16;max-width:320px;margin:0 auto;display:block}
-.news .hint{text-align:center}
-@media (max-width:760px){.news{grid-template-columns:1fr;gap:28px}}
+/* sections */
+section{padding:64px 0}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sabz);font-weight:600;margin:0}
+h2{font-family:var(--serif);font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.1;margin:8px 0 10px}
+.head{max-width:640px;margin-bottom:28px}.head p{color:var(--muted);margin:0}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:20px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sabz);color:#fff;font:700 1rem var(--sans);margin-bottom:10px}
+.step b{display:block;font-size:1.08rem}.step span{color:var(--muted);font-size:.95rem}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+/* videos */
+.vids{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.video{position:relative;display:block;width:100%;border:0;padding:0;border-radius:18px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 26px 50px -28px rgba(20,40,30,.6)}
+.video.wide{aspect-ratio:16/9}.video.tall{aspect-ratio:9/16;max-width:300px;margin:0 auto}
+.video img{width:100%;height:100%;object-fit:cover;display:block}
+.video .pb{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--sabz);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.video .pb svg{width:28px;height:28px;fill:#fff;margin-left:4px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-
-/* screenshots */
-.tabs{display:inline-flex;background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;padding:4px;margin-bottom:22px}
-.tabs button{border:0;background:none;font:inherit;font-size:.92rem;padding:8px 16px;border-radius:9px;color:var(--muted);cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.tabs button.ur{font-family:"Noto Nastaliq Urdu",serif;font-size:1rem;line-height:1.2;padding:4px 18px 10px}
-.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 18px;scrollbar-width:thin}
-.shots img{flex:none;width:230px;border-radius:16px;scroll-snap-align:start;border:1px solid var(--rule);background:var(--paper-2)}
-@media (max-width:560px){.shots img{width:68vw}}
-.hint{font-size:.85rem;color:var(--muted);margin-top:4px}
-
-/* features */
-.features{background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.grid{grid-template-columns:1fr}}
-.f{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px}
-.f .ic{width:42px;height:42px;border-radius:11px;background:color-mix(in srgb,var(--red-ink) 12%,transparent);display:grid;place-items:center;margin-bottom:14px}
-.f .ic svg{width:22px;height:22px;stroke:var(--red-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.f h3{font-size:1.2rem;margin-bottom:6px}
-.f p{margin:0;color:var(--muted);font-size:.96rem}
-
-/* privacy slate */
-.slate{background:var(--slate);color:var(--chalk)}
-.slate .head p{color:#c9c2b2}
-.slate .eyebrow{color:#f0b37e}
-.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px;padding:0;margin:0;list-style:none}
-@media (max-width:640px){.checks{grid-template-columns:1fr}}
-.checks li{display:flex;gap:12px;align-items:flex-start;font-size:1rem}
-.checks li svg{flex:none;width:22px;height:22px;stroke:#9fd8a8;fill:none;stroke-width:2.2;margin-top:2px}
-.slate a{color:#f0b37e}
-
-/* closing */
-.closing{text-align:center}
-.closing img{width:96px;height:96px;border-radius:24px;margin:0 auto 18px;box-shadow:0 14px 30px -12px rgba(40,20,0,.4)}
-.closing h2{font-size:clamp(1.8rem,3.6vw,2.4rem)}
-.closing p{color:var(--muted);max-width:32em;margin:12px auto 24px}
-.closing .cta{justify-content:center}
-footer{border-top:1px solid var(--rule);padding:28px 0;font-size:.9rem;color:var(--muted)}
+.vcap{margin:10px 0 0;color:var(--muted);font-size:.92rem;text-align:center}
+.vcap a{color:var(--sabz)}
+@media(max-width:760px){.vids{grid-template-columns:1fr}}
+/* feature rows */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:28px 0}
+.feat+.feat{border-top:1px dashed var(--rule)}
+.feat .phone{position:relative;width:230px;margin:0 auto}
+.feat:nth-child(even) .txt{order:2}
+.feat h3{font-family:var(--serif);font-size:1.7rem;line-height:1.15;margin:6px 0 8px}
+.feat p{color:var(--muted);margin:0 0 12px}
+.feat ul{margin:0;padding-inline-start:18px}.feat li{margin:3px 0}
+@media(max-width:760px){.feat{grid-template-columns:1fr;gap:18px}.feat:nth-child(even) .txt{order:0}.feat .phone{width:200px}}
+/* looks + shots */
+.looks,.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.looks figure{margin:0;flex:0 0 auto;scroll-snap-align:start;text-align:center}
+.looks .phone{position:relative;width:170px;border-width:7px;border-radius:26px}
+.looks figcaption{margin-top:10px;font-weight:600}
+.looks figcaption small{display:block;color:var(--muted);font-weight:400}
+.shots img{flex:0 0 auto;width:220px;height:auto;border-radius:16px;scroll-snap-align:start;box-shadow:0 14px 30px -20px rgba(20,40,30,.5)}
+@media(max-width:560px){.shots img{width:62vw}}
+/* new */
+.newbox{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:24px}
+.newlist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.newlist li{padding-inline-start:22px;position:relative}
+.newlist li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--sabz)}
+@media(max-width:640px){.newlist{grid-template-columns:1fr}}
+/* privacy */
+.safe{background:var(--ink);color:#eef3ef}
+.safe .eyebrow{color:#7fd3a6}.safe .head p{color:#b9c6bd}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid4 div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px}
+.grid4 b{display:block;margin-bottom:4px}.grid4 span{color:#b9c6bd;font-size:.92rem}
+.safe .note{margin:22px 0 0;color:#b9c6bd;font-size:.92rem}.safe .note a{color:#7fd3a6}
+@media(max-width:760px){.grid4{grid-template-columns:1fr 1fr}}
+/* faq */
+details{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--sabz);font:600 1.3rem/1 var(--sans)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:8px 0 0}
+/* final */
+.final{text-align:center;background:radial-gradient(80% 90% at 50% 0,#dcefe4,transparent 70%)}
+.final img{width:96px;height:96px;border-radius:24px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+.final .play{max-width:320px;margin:18px auto 0}
+.final p{color:var(--muted);margin:6px 0 0}
+.final .contact{margin-top:18px;font-size:.92rem}
+footer{border-top:1px solid var(--rule);padding:24px 0;color:var(--muted);font-size:.88rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-footer a{color:var(--muted)}
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--rule);box-shadow:0 -10px 26px -14px rgba(0,0,0,.35)}
+.dock img{width:44px;height:44px;border-radius:11px}
+.dock .dn{direction:ltr;min-width:0}
+.dock b{display:block;font-size:.88rem;line-height:1.25}.dock small{color:var(--muted);font-size:.78rem}
+.dock .install{margin-inline-start:auto;padding:12px 22px;font-size:1rem}
+@media(min-width:860px){.dock{display:none}body{padding-bottom:0}}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <a class="brand" href="#top"><img src="../img/icon.png" alt="">Apna Khata</a>
-  <div class="links"><a href="../">All apps</a><a href="#video">Video</a><a href="#how">How it works</a><a href="#screens">Screens</a><a href="#features">Features</a><a href="#privacy">Privacy</a></div>
-  <a class="btn install" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" data-play>Install</a>
-</div></nav>
-
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <p class="eyebrow">For Android · Version 2.2.5</p>
-    <h1>Your daily money book, in your pocket.<span class="ur" lang="ur" dir="rtl">اپنا کھاتہ: خرچہ اور ادھار</span></h1>
-    <p class="lead">Write down every expense, income and udhaar in a few taps. Always know how much cash is in your pocket and how much is in your bank or wallet.</p>
-    <div class="cta">
-      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" data-play><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d26a" d="M3.6 2.3 13.5 12l-9.9 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffc107" d="m16.8 8.7-3.3 3.3 3.3 3.3 3.8-2.2c1-.6 1-1.6 0-2.2z"/><path fill="#ff3d44" d="M13.5 12 3.6 21.7c.3.2.8.2 1.2 0l12-6.4z"/><path fill="#00b4ff" d="M13.5 12 16.8 8.7l-12-6.4c-.4-.2-.9-.2-1.2 0z"/></svg><span><small>GET IT ON</small>Google Play</span></a>
-      <a class="btn primary" href="#video"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>Watch the video</a>
-      <a class="btn ghost" href="#screens">See the app</a>
-    </div>
-    <p class="ur-cta" lang="ur" dir="rtl">ایک ٹیپ میں Google Play سے مفت انسٹال کریں</p>
-    <p class="soon">Free on Google Play, with ads.</p>
-    <ul class="pills"><li>Works offline</li><li>No account</li><li>اردو · Roman Urdu · English</li><li>Arabic · Hindi · Turkish</li><li>Any currency</li></ul>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top"><img src="../img/icon.png" alt=""><b>Apna Khata<small><span class="c">: </span>Hisab &amp; Udhar Book</small></b></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="roman" aria-pressed="true">Roman</button><button data-lang="ur" class="u">اردو</button><button data-lang="en">English</button>
   </div>
-  <div class="phones" aria-hidden="true">
-    <img src="../img/en/03-sabz.webp" alt="" width="540" height="960">
-    <img src="../img/en/01-home.webp" alt="" width="540" height="960">
-  </div>
+  <a class="install" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" data-play data-t="installFree">Install, free</a>
 </div></header>
 
-<section id="video"><div class="wrap news">
+<div class="hero" id="top"><div class="wrap">
   <div>
-    <div class="head">
-      <p class="eyebrow">New in version 2.2.5</p>
-      <h2>What's new</h2>
-      <p>Released December 2026.</p>
+    <span class="chip" data-t="chip">★ Naya: Sabz look · Din ka hisaab</span>
+    <h1><span data-t="h1a">Udhaar yaad rakhna ab</span> <em data-t="h1b">aapka kaam nahi.</em></h1>
+    <p class="tagline hide-ur" lang="ur">ہر روپے کا حساب، آپ کی جیب میں</p>
+    <p class="lead" data-t="lead">Kharcha, aamdani aur udhaar, sab ek khate mein. 2 second mein entry, aur hamesha pata ke jeb mein kitna cash hai aur bank mein kitna.</p>
+    <div class="ctas">
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d26a" d="M3.6 2.3 13.5 12l-9.9 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffc107" d="m16.8 8.7-3.3 3.3 3.3 3.3 3.8-2.2c1-.6 1-1.6 0-2.2z"/><path fill="#ff3d44" d="M13.5 12 3.6 21.7c.3.2.8.2 1.2 0l12-6.4z"/><path fill="#00b4ff" d="M13.5 12 16.8 8.7l-12-6.4c-.4-.2-.9-.2-1.2 0z"/></svg><span><small>GET IT ON</small>Google Play</span></a>
     </div>
+    <ul class="trust"><li data-t="t1">Bilkul free</li><li data-t="t2">Internet ke baghair</li><li data-t="t3">Koi login nahi</li><li data-t="t4">6 zabaanein</li></ul>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="phone p1"><img src="../img/app/home.webp" alt=""></div>
+    <div class="phone p2"><img src="../img/app/ali.webp" alt=""></div>
+    <div class="bubble b1"><span data-t="bb1">Ali bhai se Rs 5,000</span><small data-t="bb1s">lene hain · yaad dilayein?</small></div>
+    <div class="bubble b2"><span data-t="bb2">Jeb mein: Rs 22,520</span><small data-t="bb2s">Online: Rs 466,650</small></div>
+  </div>
+</div></div>
+
+<section id="steps"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-t="stE">Kaise chalta hai</p><h2 data-t="stH">3 qadam. Bas.</h2></div>
+  <div class="steps">
+    <div class="step"><b data-t="s1">Install karein</b><span data-t="s1p">Google Play se free. Na account, na sign-up.</span></div>
+    <div class="step"><b data-t="s2">Kharcha likhein</b><span data-t="s2p">Raqam likhein, Naqd ya Online chunein, save. 2 second ka kaam.</span></div>
+    <div class="step"><b data-t="s3">Hisaab dekhein</b><span data-t="s3p">Aaj ka, is mahine ka, aur kis se kitna lena dena hai.</span></div>
+  </div>
+</div></section>
+
+<section id="video" style="padding-top:0"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-t="vE">Video dekhein</p><h2 data-t="vH">App chalti hui dekhein</h2></div>
+  <div class="vids">
+    <div>
+      <button class="video wide" data-yt="hvYAC74YmFg" aria-label="Play: How Apna Khata works"><img src="https://i.ytimg.com/vi/hvYAC74YmFg/hqdefault.jpg" alt="" loading="lazy"><span class="pb"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <p class="vcap"><span data-t="v1">Poori app ka tour: English, phir 2:41 se Roman Urdu.</span> <a href="https://www.youtube.com/watch?v=mm4CbKVak7E" target="_blank" rel="noopener" data-t="v1l">Sirf Roman Urdu</a></p>
+    </div>
+    <div>
+      <button class="video tall" data-yt="0poKmNWjayk" aria-label="Play: Apna Khata reel"><img src="../img/reel.jpg" alt="" loading="lazy" width="540" height="960"><span class="pb"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+      <p class="vcap" data-t="v2">30 second: "Salary aayi… aur gayi"</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="features" style="padding-top:0"><div class="wrap">
+  <div class="feat">
+    <div class="txt"><p class="eyebrow" data-t="f1E">Udhaar ka khata</p><h3 data-t="f1H">Kis ne kitna dena hai, ek nazar mein.</h3><p data-t="f1P">Har shakhs ka alag khata. "Maine diye" ya "Maine liye" likhein, baqaya khud ban jata hai.</p><ul><li data-t="f1a">Ek tap mein hisaab barabar</li><li data-t="f1b">WhatsApp par PDF statement bhejein</li><li data-t="f1c">Wapsi ki tareekh ka reminder</li></ul></div>
+    <div class="phone"><img src="../img/app/ali.webp" alt="Ledger for one person" loading="lazy"></div>
+  </div>
+  <div class="feat">
+    <div class="txt"><p class="eyebrow" data-t="f2E">Din ka hisaab</p><h3 data-t="f2H">Har din ke aakhir mein Naqd, Online aur Total.</h3><p data-t="f2P">Jeb ka cash aur bank ka paisa alag alag. ATM se nikala to Transfer likhein, balance hamesha sahi.</p></div>
+    <div class="phone"><img src="../img/app/home.webp" alt="Home screen" loading="lazy"></div>
+  </div>
+  <div class="feat">
+    <div class="txt"><p class="eyebrow" data-t="f3E">Mahine ki report</p><h3 data-t="f3H">Paisa kahan gaya? Ab pata hoga.</h3><p data-t="f3P">Rozana, mahana aur apni marzi ki report, 6 mahine ka chart, aur har qism ka budget. Excel ya PDF mein nikaalein.</p></div>
+    <div class="phone"><img src="../img/app/report.webp" alt="Monthly report" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section id="looks" style="padding-top:0"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-t="lE">Apna andaaz</p><h2 data-t="lH">4 looks, light ya dark.</h2><p data-t="lP">Daftar, Sabz, Takhti ya Simple. Har look dark mein bhi.</p></div>
+  <div class="looks">
+    <figure><div class="phone"><img src="../img/app/home.webp" alt="" loading="lazy"></div><figcaption><span data-t="k1">Daftar</span><small data-t="k1s">Line wala kaghaz</small></figcaption></figure>
+    <figure><div class="phone"><img src="../img/app/sabz.webp" alt="" loading="lazy"></div><figcaption><span data-t="k2">Sabz</span><small data-t="k2s">Naya, hara</small></figcaption></figure>
+    <figure><div class="phone"><img src="../img/app/takhti.webp" alt="" loading="lazy"></div><figcaption><span data-t="k3">Takhti</span><small data-t="k3s">Chalk aur slate</small></figcaption></figure>
+    <figure><div class="phone"><img src="../img/app/dark.webp" alt="" loading="lazy"></div><figcaption><span data-t="k4">Dark</span><small data-t="k4s">Raat ke liye</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="screens" style="padding-top:0"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-t="scE">Screenshots</p><h2 data-t="scH">Aur dekhein</h2></div>
+  <div class="shots" id="shots" aria-label="App screenshots"></div>
+</div></section>
+
+<section id="new" style="padding-top:0"><div class="wrap">
+  <div class="newbox">
+    <p class="eyebrow" data-t="nE">Naya kya hai · Version 2.2.5</p>
+    <h2 data-t="nH" style="margin-bottom:16px">December 2026 update</h2>
     <ul class="newlist">
-      <li><b>New green Sabz look.</b> Fresh and clear, in light or dark.</li>
-      <li><b>End-of-day balances.</b> Cash, Online and Total under every day in Entries and Reports.</li>
-      <li><b>Arabic, Hindi and Turkish</b>, plus more natural Urdu and Roman Urdu wording.</li>
-      <li><b>Edit history.</b> See what changed in an entry and when.</li>
-      <li><b>Start fresh from zero</b>, with an undo for 24 hours.</li>
-      <li><b>Hide the Ledgers or Report tab</b> if you don't use it.</li>
-      <li><b>Easier exports.</b> Open or share your Excel or PDF right after saving.</li>
+      <li data-t="n1">Naya hara Sabz look</li>
+      <li data-t="n2">Har din ke neeche Naqd, Online aur Total</li>
+      <li data-t="n3">Arabic, Hindi aur Turkish zabaan</li>
+      <li data-t="n4">Entry mein kya badla, uski history</li>
+      <li data-t="n5">Zero se shuru karein, 24 ghante tak undo</li>
+      <li data-t="n6">Excel/PDF save karte hi kholein ya share karein</li>
     </ul>
   </div>
-  <div>
-    <button class="video reel" data-yt="0poKmNWjayk" aria-label="Play the Apna Khata video">
-      <img src="../img/reel.jpg" alt="Apna Khata video" loading="lazy" width="540" height="960">
-      <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-    </button>
-    <p class="hint"><a href="https://youtube.com/shorts/0poKmNWjayk" target="_blank" rel="noopener">Open on YouTube</a></p>
-  </div>
 </div></section>
 
-<section id="how" style="padding-top:0"><div class="wrap">
-  <div class="head">
-    <p class="eyebrow">How it works</p>
-    <h2>A full walk-through of the app</h2>
-    <p>In English, then Roman Urdu from 2:41. Prefer Roman Urdu only? <a href="https://www.youtube.com/watch?v=mm4CbKVak7E" target="_blank" rel="noopener">Watch the short version</a>.</p>
+<section class="safe" id="privacy"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-t="pE">Aapka data, aapka phone</p><h2 data-t="pH">Hamare paas koi server hi nahi.</h2><p data-t="pP">Aapka hisaab sirf aapke phone mein rehta hai. Hum kabhi nahi dekhte.</p></div>
+  <div class="grid4">
+    <div><b data-t="g1">Offline</b><span data-t="g1p">Internet ke baghair poori app chalti hai.</span></div>
+    <div><b data-t="g2">App lock</b><span data-t="g2p">Phone ka PIN ya fingerprint.</span></div>
+    <div><b data-t="g3">Backup</b><span data-t="g3p">Apni marzi ke folder mein, password ke sath.</span></div>
+    <div><b data-t="g4">Naya phone?</b><span data-t="g4p">Pehli screen par backup wapas layein.</span></div>
   </div>
-  <button class="video" data-yt="hvYAC74YmFg" aria-label="Play the How it works video">
-    <img src="https://i.ytimg.com/vi/hvYAC74YmFg/hqdefault.jpg" alt="How Apna Khata works" loading="lazy">
-    <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-  </button>
-  <p class="hint"><a href="https://www.youtube.com/watch?v=hvYAC74YmFg" target="_blank" rel="noopener">Open on YouTube</a></p>
+  <p class="note"><span data-t="pN">App mein Google AdMob ke ads hain.</span> <a href="../privacy.html" data-t="pL">Privacy policy parhein</a></p>
 </div></section>
 
-<section id="screens" style="padding-top:24px"><div class="wrap">
-  <div class="head">
-    <p class="eyebrow">Inside the app</p>
-    <h2>Four looks, one simple khata</h2>
-    <p>Choose ruled ledger paper, the fresh green Sabz look, chalk on slate, or a plain simple page. Light or dark.</p>
-  </div>
-  <div class="tabs" role="tablist">
-    <button role="tab" aria-selected="true" data-set="en">English</button>
-    <button role="tab" aria-selected="false" data-set="ur" class="ur" lang="ur">اردو</button>
-  </div>
-  <div class="shots" id="shots" tabindex="0" aria-label="App screenshots"></div>
-  <p class="hint">Swipe to see more.</p>
+<section id="faq"><div class="wrap" style="max-width:760px">
+  <div class="head"><p class="eyebrow" data-t="qE">Sawal jawab</p><h2 data-t="qH">Aksar pooche jane wale sawal</h2></div>
+  <details open><summary data-t="q1">Kya ye app free hai?</summary><p data-t="a1">Haan, bilkul free. Neeche chhota sa banner ad aata hai, aur kabhi kabhi entry save karne ke baad poori screen ka ad. Ek chhota ad dekh kar 10 minute bina ads ke chalayein.</p></details>
+  <details><summary data-t="q2">Kya internet chahiye?</summary><p data-t="a2">Nahi. Entry, report aur khate sab offline chalte hain.</p></details>
+  <details><summary data-t="q3">Mera data kahan jata hai?</summary><p data-t="a3">Kahin nahi. Sab kuch sirf aapke phone mein hai. Backup bhi sirf us folder mein jo aap chunein.</p></details>
+  <details><summary data-t="q4">Kaun kaun si zabaanein hain?</summary><p data-t="a4">Urdu (Nastaliq), Roman Urdu, English, Arabic, Hindi aur Turkish. Apna mulk chunein to currency khud set ho jati hai.</p></details>
+  <details><summary data-t="q5">Kya dukaan ke liye bhi hai?</summary><p data-t="a5">Haan. Grahakon ka udhaar, roz ki sale aur kharcha, sab ek jagah.</p></details>
+  <details><summary data-t="q6">Naye phone mein data kaise layein?</summary><p data-t="a6">Purane phone mein backup banayein, phir naye phone par pehli screen par "Backup se wapas layein" dabayein.</p></details>
 </div></section>
 
-<section class="features" id="features"><div class="wrap">
-  <div class="head">
-    <p class="eyebrow">Everything you need</p>
-    <h2>Simple enough for every day</h2>
-  </div>
-  <div class="grid">
-    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><h3>Add in seconds</h3><p>Tap Expense, type the amount, save. The amount box is a calculator, so 120+45 just works.</p></div>
-    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg></div><h3>Cash and online</h3><p>Separate balances for cash in hand and bank or wallet, with end-of-day totals and transfers for ATM withdrawals and deposits.</p></div>
-    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></div><h3>Udhaar ledgers</h3><p>A running khata for each person: "I gave" and "I took". Settle up in one tap and share a statement on WhatsApp.</p></div>
-    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Reports and budgets</h3><p>Daily, monthly and custom reports, a 6-month chart, and budgets per category. Export to Excel or PDF.</p></div>
-    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h10M4 19h7"/><path d="M17 15l2 2 3-4"/></svg></div><h3>Your language</h3><p>Urdu in Nastaliq, Roman Urdu, English, Arabic, Hindi or Turkish. Pick your country and the currency is set for you.</p></div>
-    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3>Backup and restore</h3><p>Save a backup to any folder you choose, and restore it on the very first screen of a new phone.</p></div>
-  </div>
+<section class="final"><div class="wrap">
+  <img src="../img/icon.png" alt="Apna Khata icon" width="96" height="96">
+  <h2 class="name">Apna Khata: Hisab &amp; Udhar Book</h2>
+  <p data-t="fin">Aaj se har rupay ka hisaab. Google Play par free.</p>
+  <a class="play" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d26a" d="M3.6 2.3 13.5 12l-9.9 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffc107" d="m16.8 8.7-3.3 3.3 3.3 3.3 3.8-2.2c1-.6 1-1.6 0-2.2z"/><path fill="#ff3d44" d="M13.5 12 3.6 21.7c.3.2.8.2 1.2 0l12-6.4z"/><path fill="#00b4ff" d="M13.5 12 16.8 8.7l-12-6.4c-.4-.2-.9-.2-1.2 0z"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+  <p class="contact"><span data-t="ct">Sawal ya mashwara?</span> <a href="mailto:cybertech432@gmail.com">cybertech432@gmail.com</a></p>
 </div></section>
-
-<section class="slate" id="privacy"><div class="wrap">
-  <div class="head">
-    <p class="eyebrow">Private by design</p>
-    <h2>Your records stay on your phone</h2>
-    <p>Apna Khata has no servers and no account. We never see your entries.</p>
-  </div>
-  <ul class="checks">
-    <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Works fully offline</li>
-    <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>No sign-up, no login</li>
-    <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Optional app lock with your phone's own screen lock</li>
-    <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Backups go only to a folder you pick</li>
-  </ul>
-  <p style="margin-top:28px;color:#c9c2b2;font-size:.95rem">The app shows ads from Google AdMob. <a href="../privacy.html">Read the privacy policy</a>.</p>
-</div></section>
-
-<section class="closing"><div class="wrap">
-  <img src="../img/icon.png" alt="Apna Khata icon" width="256" height="256">
-  <h2>Get it on Google Play</h2>
-  <p>Apna Khata: Hisab &amp; Udhar Book is free on Google Play. Questions or ideas? We'd love to hear from you.</p>
-  <div class="cta"><a class="btn play" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" data-play><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d26a" d="M3.6 2.3 13.5 12l-9.9 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#ffc107" d="m16.8 8.7-3.3 3.3 3.3 3.3 3.8-2.2c1-.6 1-1.6 0-2.2z"/><path fill="#ff3d44" d="M13.5 12 3.6 21.7c.3.2.8.2 1.2 0l12-6.4z"/><path fill="#00b4ff" d="M13.5 12 16.8 8.7l-12-6.4c-.4-.2-.9-.2-1.2 0z"/></svg><span><small>GET IT ON</small>Google Play</span></a><a class="btn primary" href="mailto:cybertech432@gmail.com">Email us</a><a class="btn ghost" href="../privacy.html">Privacy policy</a></div>
-</div></section>
-
-<div class="dock" id="dock" aria-label="Install Apna Khata"><img src="../img/icon.png" alt=""><div><b>Apna Khata</b><small>Free · Google Play</small></div><a class="btn install" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" data-play>Install</a></div>
 
 <footer><div class="wrap">
   <span>© 2026 Ikram Arshad · <a href="../">More apps</a></span>
   <span><a href="../privacy.html">Privacy</a> · <a href="mailto:cybertech432@gmail.com">cybertech432@gmail.com</a></span>
 </div></footer>
 
+<div class="dock" aria-label="Install Apna Khata"><img src="../img/icon.png" alt=""><div class="dn"><b>Apna Khata: Hisab &amp; Udhar Book</b><small data-t="dk">Free · Google Play</small></div><a class="install" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" data-play data-t="dkI">Install</a></div>
+
 <script>
-const sets={
-  en:[["01-home","Home: cash, bank and today's spending"],["02-add","Add an expense"],["03-sabz","New green Sabz look"],["04-day-end","End-of-day balances"],["05-ledgers","Track who owes whom"],["06-reports","Monthly reports"],["07-takhti","Chalk-on-slate look"],["08-settle","Settle up and share"]],
-  ur:[["01-home","ہوم"],["02-add","خرچہ لکھیں"],["03-sabz","سبز انداز"],["04-din-ka-hisaab","دن کا حساب"],["05-khate","کھاتے"],["06-report","رپورٹ"],["07-takhti","تختی"],["08-barabar","حساب برابر"]]
+const T={
+en:{installFree:"Install free",chip:"★ New: Sabz look · End-of-day totals",h1a:"Remembering udhaar is",h1b:"no longer your job.",lead:"Expenses, income and udhaar in one khata. Add an entry in 2 seconds and always know how much cash is in your pocket and how much is in the bank.",t1:"Completely free",t2:"Works without internet",t3:"No login",t4:"6 languages",bb1:"Ali bhai owes Rs 5,000",bb1s:"remind him?",bb2:"In pocket: Rs 22,520",bb2s:"Online: Rs 466,650",stE:"How it works",stH:"3 steps. That's it.",s1:"Install",s1p:"Free from Google Play. No account, no sign-up.",s2:"Add an expense",s2p:"Type the amount, pick Cash or Online, save. Two seconds.",s3:"See your hisaab",s3p:"Today, this month, and who owes whom.",vE:"Watch",vH:"See the app in action",v1:"Full tour: English, then Roman Urdu from 2:41.",v1l:"Roman Urdu only",v2:"30 seconds: \"Salary came… and went\"",f1E:"Udhaar ledgers",f1H:"Who owes what, at a glance.",f1P:"A separate khata for every person. Write \"I gave\" or \"I took\" and the balance works itself out.",f1a:"Settle up in one tap",f1b:"Send a PDF statement on WhatsApp",f1c:"Reminder for the return date",f2E:"End of day",f2H:"Cash, Online and Total at the end of every day.",f2P:"Pocket cash and bank money kept apart. Took money from an ATM? Add a Transfer and both balances stay right.",f3E:"Monthly report",f3H:"Where did the money go? Now you'll know.",f3P:"Daily, monthly and custom reports, a 6-month chart and a budget for each category. Export to Excel or PDF.",lE:"Your style",lH:"4 looks, light or dark.",lP:"Daftar, Sabz, Takhti or Simple. Every look also comes in dark.",k1:"Daftar",k1s:"Ruled ledger paper",k2:"Sabz",k2s:"New and green",k3:"Takhti",k3s:"Chalk on slate",k4:"Dark",k4s:"For the night",scE:"Screenshots",scH:"Take a closer look",nE:"New in version 2.2.5",nH:"December 2026 update",n1:"New green Sabz look",n2:"Cash, Online and Total under every day",n3:"Arabic, Hindi and Turkish",n4:"Edit history for entries",n5:"Start fresh from zero, with 24-hour undo",n6:"Open or share Excel/PDF right after saving",pE:"Your data, your phone",pH:"We don't even have a server.",pP:"Your hisaab stays only on your phone. We never see it.",g1:"Offline",g1p:"The whole app works without internet.",g2:"App lock",g2p:"Your phone's PIN or fingerprint.",g3:"Backup",g3p:"To a folder you choose, with a password.",g4:"New phone?",g4p:"Restore your backup on the very first screen.",pN:"The app shows ads from Google AdMob.",pL:"Read the privacy policy",qE:"FAQ",qH:"Common questions",q1:"Is it free?",a1:"Yes, completely free. There is a small banner ad, and now and then a full-screen ad after you save an entry. Watch one short ad to get 10 minutes with no ads.",q2:"Do I need internet?",a2:"No. Entries, reports and ledgers all work offline.",q3:"Where does my data go?",a3:"Nowhere. Everything stays on your phone. Backups go only to the folder you pick.",q4:"Which languages?",a4:"Urdu (Nastaliq), Roman Urdu, English, Arabic, Hindi and Turkish. Pick your country and the currency is set for you.",q5:"Can a shop use it?",a5:"Yes. Customer udhaar, daily sales and expenses, all in one place.",q6:"How do I move to a new phone?",a6:"Make a backup on the old phone, then tap \"Restore from a backup\" on the first screen of the new one.",fin:"Keep track of every rupee, starting today. Free on Google Play.",ct:"Questions or ideas?",dk:"Free · Google Play",dkI:"Install"},
+ur:{installFree:"مفت انسٹال کریں",chip:"★ نیا: سبز انداز · دن کا حساب",h1a:"ادھار یاد رکھنا اب",h1b:"آپ کا کام نہیں۔",lead:"خرچہ، آمدن اور ادھار، سب ایک کھاتے میں۔ دو سیکنڈ میں اندراج، اور ہمیشہ پتا کہ جیب میں کتنا نقد ہے اور بینک میں کتنا۔",t1:"بالکل مفت",t2:"انٹرنیٹ کے بغیر",t3:"کوئی لاگ اِن نہیں",t4:"6 زبانیں",bb1:"علی بھائی سے 5,000 روپے",bb1s:"لینے ہیں · یاد دلائیں؟",bb2:"جیب میں: 22,520 روپے",bb2s:"آن لائن: 466,650 روپے",stE:"کیسے چلتا ہے",stH:"بس 3 قدم۔",s1:"انسٹال کریں",s1p:"گوگل پلے سے مفت۔ نہ اکاؤنٹ، نہ سائن اپ۔",s2:"خرچہ لکھیں",s2p:"رقم لکھیں، نقد یا آن لائن چنیں، محفوظ کریں۔ دو سیکنڈ کا کام۔",s3:"حساب دیکھیں",s3p:"آج کا، اس مہینے کا، اور کس سے کتنا لینا دینا ہے۔",vE:"ویڈیو دیکھیں",vH:"ایپ چلتی ہوئی دیکھیں",v1:"پوری ایپ کا تعارف: پہلے انگریزی، پھر 2:41 سے رومن اردو۔",v1l:"صرف رومن اردو",v2:"30 سیکنڈ: \"تنخواہ آئی… اور گئی\"",f1E:"ادھار کا کھاتہ",f1H:"کس نے کتنا دینا ہے، ایک نظر میں۔",f1P:"ہر شخص کا الگ کھاتہ۔ \"میں نے دیے\" یا \"میں نے لیے\" لکھیں، بقایا خود بن جاتا ہے۔",f1a:"ایک ٹیپ میں حساب برابر",f1b:"واٹس ایپ پر PDF اسٹیٹمنٹ بھیجیں",f1c:"واپسی کی تاریخ کی یاد دہانی",f2E:"دن کا حساب",f2H:"ہر دن کے آخر میں نقد، آن لائن اور کل۔",f2P:"جیب کا نقد اور بینک کا پیسہ الگ الگ۔ اے ٹی ایم سے نکالا تو ٹرانسفر لکھیں، بیلنس ہمیشہ درست۔",f3E:"مہینے کی رپورٹ",f3H:"پیسہ کہاں گیا؟ اب پتا ہوگا۔",f3P:"روزانہ، ماہانہ اور اپنی مرضی کی رپورٹ، چھ مہینے کا چارٹ، اور ہر قسم کا بجٹ۔ ایکسل یا PDF میں نکالیں۔",lE:"اپنا انداز",lH:"چار انداز، لائٹ یا ڈارک۔",lP:"دفتر، سبز، تختی یا سادہ۔ ہر انداز ڈارک میں بھی۔",k1:"دفتر",k1s:"لائنوں والا کاغذ",k2:"سبز",k2s:"نیا، ہرا",k3:"تختی",k3s:"چاک اور سلیٹ",k4:"ڈارک",k4s:"رات کے لیے",scE:"اسکرین شاٹس",scH:"اور دیکھیں",nE:"نیا کیا ہے · ورژن 2.2.5",nH:"دسمبر 2026 کی اپڈیٹ",n1:"نیا ہرا سبز انداز",n2:"ہر دن کے نیچے نقد، آن لائن اور کل",n3:"عربی، ہندی اور ترکی زبان",n4:"اندراج میں کیا بدلا، اس کی تاریخ",n5:"صفر سے شروع کریں، 24 گھنٹے تک واپسی",n6:"ایکسل/PDF محفوظ کرتے ہی کھولیں یا شیئر کریں",pE:"آپ کا ڈیٹا، آپ کا فون",pH:"ہمارے پاس کوئی سرور ہی نہیں۔",pP:"آپ کا حساب صرف آپ کے فون میں رہتا ہے۔ ہم کبھی نہیں دیکھتے۔",g1:"آف لائن",g1p:"انٹرنیٹ کے بغیر پوری ایپ چلتی ہے۔",g2:"ایپ لاک",g2p:"فون کا PIN یا فنگر پرنٹ۔",g3:"بیک اپ",g3p:"اپنی مرضی کے فولڈر میں، پاس ورڈ کے ساتھ۔",g4:"نیا فون؟",g4p:"پہلی اسکرین پر بیک اپ واپس لائیں۔",pN:"ایپ میں گوگل ایڈموب کے اشتہار ہیں۔",pL:"پرائیویسی پالیسی پڑھیں",qE:"سوال جواب",qH:"اکثر پوچھے جانے والے سوال",q1:"کیا یہ ایپ مفت ہے؟",a1:"جی ہاں، بالکل مفت۔ نیچے چھوٹا سا بینر اشتہار آتا ہے، اور کبھی کبھی اندراج محفوظ کرنے کے بعد پوری اسکرین کا اشتہار۔ ایک چھوٹا اشتہار دیکھ کر 10 منٹ بغیر اشتہار کے چلائیں۔",q2:"کیا انٹرنیٹ چاہیے؟",a2:"نہیں۔ اندراج، رپورٹ اور کھاتے سب آف لائن چلتے ہیں۔",q3:"میرا ڈیٹا کہاں جاتا ہے؟",a3:"کہیں نہیں۔ سب کچھ صرف آپ کے فون میں ہے۔ بیک اپ بھی صرف اسی فولڈر میں جو آپ چنیں۔",q4:"کون کون سی زبانیں ہیں؟",a4:"اردو (نستعلیق)، رومن اردو، انگریزی، عربی، ہندی اور ترکی۔ اپنا ملک چنیں تو کرنسی خود سیٹ ہو جاتی ہے۔",q5:"کیا دکان کے لیے بھی ہے؟",a5:"جی ہاں۔ گاہکوں کا ادھار، روز کی سیل اور خرچہ، سب ایک جگہ۔",q6:"نئے فون میں ڈیٹا کیسے لائیں؟",a6:"پرانے فون میں بیک اپ بنائیں، پھر نئے فون پر پہلی اسکرین پر \"بیک اپ سے واپس لائیں\" دبائیں۔",fin:"آج سے ہر روپے کا حساب۔ گوگل پلے پر مفت۔",ct:"سوال یا مشورہ؟",dk:"مفت · گوگل پلے",dkI:"انسٹال"}
 };
-const box=document.getElementById('shots');
-function show(k){
-  box.innerHTML=sets[k].map(([f,a])=>`<img src="../img/${k}/${f}.webp" alt="${a}" width="540" height="960" loading="lazy">`).join('');
-  box.scrollLeft=0;
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.set===k));
+const nodes=[...document.querySelectorAll('[data-t]')];
+T.roman={};nodes.forEach(n=>T.roman[n.dataset.t]=n.textContent);
+const shots={
+  en:[["01-home","Your daily accounts"],["02-add","Add an expense"],["03-sabz","New green Sabz look"],["04-day-end","End-of-day balances"],["05-ledgers","Track who owes whom"],["06-reports","Monthly reports"],["07-takhti","Chalk-on-slate look"],["08-settle","Settle up and share"]],
+  ur:[["01-home","روزانہ کا حساب"],["02-add","خرچ لکھیں"],["03-sabz","نیا سبز انداز"],["04-din-ka-hisaab","دن کے آخر کا حساب"],["05-khate","کھاتے"],["06-report","رپورٹ"],["07-takhti","تختی"],["08-barabar","حساب برابر"]]
+};
+function setLang(l){
+  if(!T[l])l='roman';
+  nodes.forEach(n=>{const v=T[l][n.dataset.t];if(v!=null)n.textContent=v});
+  const h=document.documentElement;h.lang=l==='ur'?'ur':l==='en'?'en':'ur-Latn';h.dir=l==='ur'?'rtl':'ltr';
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  const s=l==='ur'?'ur':'en';
+  document.getElementById('shots').innerHTML=shots[s].map(([f,a])=>`<img src="../img/${s}/${f}.webp" alt="${a}" width="540" height="960" loading="lazy">`).join('');
+  try{localStorage.setItem('ak-lang',l)}catch(e){}
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.set));
-show('en');
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+const q=new URLSearchParams(location.search);
+let saved=null;try{saved=localStorage.getItem('ak-lang')}catch(e){}
+setLang(q.get('lang')||saved||'roman');
+// Play links: same tab so Android opens the Play Store app; pass the ad source as the install referrer. No automatic redirect.
+const src=q.get('utm_source')||(q.has('fbclid')?'meta_ad':'website');
+const ref=new URLSearchParams({utm_source:src,utm_medium:q.get('utm_medium')||'landing',utm_campaign:q.get('utm_campaign')||'apna-khata-site'}).toString();
+document.querySelectorAll('a[data-play]').forEach(a=>{a.href+='&referrer='+encodeURIComponent(ref)});
 document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',function(){
   this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+this.dataset.yt+'?autoplay=1&rel=0" title="Apna Khata video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
 },{once:true}));
-// Install links: same tab so Android opens the Play Store app; pass the ad source to Play as the install referrer.
-(function(){
-  const q=new URLSearchParams(location.search);
-  const src=q.get('utm_source')||(q.has('fbclid')?'meta_ad':'website');
-  const ref=new URLSearchParams({utm_source:src,utm_medium:q.get('utm_medium')||'landing',utm_campaign:q.get('utm_campaign')||'apna-khata-site'}).toString();
-  document.querySelectorAll('a[data-play]').forEach(a=>{a.href+='&referrer='+encodeURIComponent(ref)});
-  const dock=document.getElementById('dock'),hero=document.querySelector('.hero .cta');
-  if(dock&&hero&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>dock.classList.toggle('on',!e.isIntersecting)).observe(hero)}else if(dock){dock.classList.add('on')}
-})();
 </script>
 </body>
 </html>
