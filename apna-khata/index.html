@@ -164,7 +164,7 @@ footer a{color:var(--muted)}
 
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="../img/icon.png" alt="">Apna Khata</a>
-  <div class="links"><a href="../">All apps</a><a href="#video">Video</a><a href="#screens">Screens</a><a href="#features">Features</a><a href="#privacy">Privacy</a></div>
+  <div class="links"><a href="../">All apps</a><a href="#video">Video</a><a href="#how">How it works</a><a href="#screens">Screens</a><a href="#features">Features</a><a href="#privacy">Privacy</a></div>
   <a class="btn install" href="https://play.google.com/store/apps/details?id=com.ikramarshad.apnakhata" data-play>Install</a>
 </div></nav>
 
@@ -206,12 +206,25 @@ footer a{color:var(--muted)}
     </ul>
   </div>
   <div>
-    <button class="video reel" id="yt" aria-label="Play the Apna Khata video">
+    <button class="video reel" data-yt="0poKmNWjayk" aria-label="Play the Apna Khata video">
       <img src="../img/reel.jpg" alt="Apna Khata video" loading="lazy" width="540" height="960">
       <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
     </button>
     <p class="hint"><a href="https://youtube.com/shorts/0poKmNWjayk" target="_blank" rel="noopener">Open on YouTube</a></p>
   </div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">How it works</p>
+    <h2>A full walk-through of the app</h2>
+    <p>In English, then Roman Urdu from 2:41. Prefer Roman Urdu only? <a href="https://www.youtube.com/watch?v=mm4CbKVak7E" target="_blank" rel="noopener">Watch the short version</a>.</p>
+  </div>
+  <button class="video" data-yt="hvYAC74YmFg" aria-label="Play the How it works video">
+    <img src="https://i.ytimg.com/vi/hvYAC74YmFg/hqdefault.jpg" alt="How Apna Khata works" loading="lazy">
+    <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+  </button>
+  <p class="hint"><a href="https://www.youtube.com/watch?v=hvYAC74YmFg" target="_blank" rel="noopener">Open on YouTube</a></p>
 </div></section>
 
 <section id="screens" style="padding-top:24px"><div class="wrap">
@@ -285,9 +298,9 @@ function show(k){
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.set));
 show('en');
-document.getElementById('yt').addEventListener('click',function(){
-  this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/0poKmNWjayk?autoplay=1&rel=0" title="Apna Khata" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-},{once:true});
+document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',function(){
+  this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+this.dataset.yt+'?autoplay=1&rel=0" title="Apna Khata video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+},{once:true}));
 // Install links: same tab so Android opens the Play Store app; pass the ad source to Play as the install referrer.
 (function(){
   const q=new URLSearchParams(location.search);
