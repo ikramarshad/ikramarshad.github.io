@@ -187,11 +187,11 @@ form.pf .fine{color:var(--muted);font-size:.8rem;margin:0}
 <section id="contact" class="contact-form"><div class="wrap partner">
   <div>
     <p class="eyebrow">Get in touch</p>
-    <h2>Club owner or future dealer? Write to us.</h2>
+    <h2>Club owner or future affiliate? Write to us.</h2>
     <p style="color:var(--muted);margin:0">Frame Pro is in testing, starting with snooker clubs in Pakistan. Pick what you are contacting us about and we will get back to you.</p>
     <ul class="perks">
       <li><b style="color:var(--ink)">Club owners:</b> ask for a demo or ask a question about Frame Pro.</li>
-      <li id="partner"><b style="color:var(--ink)">Become a partner:</b> run a computer shop or know the clubs in your city? As a dealer you register and renew the clubs you bring with the Frame Pro Dealer app, and your own support details are shown to your clubs.</li>
+      <li id="partner"><b style="color:var(--ink)">Become a partner:</b> run a computer shop or know the clubs in your city? As a Frame Pro affiliate you register and renew the clubs you bring, and your own support details are shown to your clubs.</li>
     </ul>
     <p style="color:var(--muted);margin:18px 0 0;font-size:.92rem">Or message us directly: <a href="https://wa.me/97335022698" target="_blank" rel="noopener" style="color:var(--green)">WhatsApp +973 35022698</a> · <a href="mailto:cybertech432@gmail.com?subject=Frame%20Pro" style="color:var(--green)">cybertech432@gmail.com</a></p>
   </div>
@@ -199,7 +199,7 @@ form.pf .fine{color:var(--muted);font-size:.8rem;margin:0}
     <div class="full"><label for="pf-type">I am contacting you about</label>
       <select id="pf-type" name="type">
         <option value="owner">Frame Pro for my club (club owner)</option>
-        <option value="dealer">Becoming a dealer / partner</option>
+        <option value="dealer">Becoming an affiliate / partner</option>
         <option value="other">Something else</option>
       </select></div>
     <div><label for="pf-name">Your name</label><input id="pf-name" name="name" autocomplete="name" required></div>
@@ -225,7 +225,7 @@ document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',fun
   var f=document.getElementById('pf'),err=document.getElementById('pf-err'),type=document.getElementById('pf-type'),via='wa';
   var kinds={
     owner:{title:'Frame Pro for my club',biz:'Club name',bizPh:'e.g. Star Snooker',msgPh:'How many tables? Anything you want to ask?'},
-    dealer:{title:'Become a dealer / partner',biz:'Business',bizPh:'e.g. computer shop',msgPh:'How many clubs do you know? Anything you want to ask?'},
+    dealer:{title:'Become an affiliate / partner',biz:'Business',bizPh:'e.g. computer shop',msgPh:'How many clubs do you know? Anything you want to ask?'},
     other:{title:'Question',biz:'Club or business',bizPh:'',msgPh:'Your question'}
   };
   function setKind(){var k=kinds[type.value];document.getElementById('pf-biz-l').textContent=k.biz;f.elements.business.placeholder=k.bizPh;f.elements.message.placeholder=k.msgPh}
