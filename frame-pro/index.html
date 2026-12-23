@@ -11,189 +11,162 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#050607">
+<meta name="theme-color" content="#e9775f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050607'/%3E%3Ccircle cx='22' cy='24' r='10' fill='%23e53935'/%3E%3Ccircle cx='38' cy='22' r='10' fill='%23f5c518'/%3E%3Ccircle cx='26' cy='40' r='10' fill='%232fbf5a'/%3E%3Ccircle cx='43' cy='38' r='10' fill='%232f6fe0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050607;--bg2:#0b0e11;--card:#0f1316;--rule:rgba(255,255,255,.09);--ink:#f2f4f3;--muted:#9aa5a0;--green:#2fd27a;--amber:#f0b84a;--blue:#5b9cff;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;color:#f6f1ff;font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;background:rgb(42,22,64);transition:background .4s;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-/* logo: five snooker balls, as in the app */
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 .logo{display:inline-flex;align-items:center}
-.logo i{width:var(--s,16px);height:var(--s,16px);border-radius:50%;margin-left:calc(var(--s,16px) * -.28);box-shadow:inset -2px -3px 4px rgba(0,0,0,.35),inset 2px 2px 3px rgba(255,255,255,.35)}
+.logo i{width:var(--s,15px);height:var(--s,15px);border-radius:50%;margin-left:calc(var(--s,15px) * -.28);box-shadow:inset -2px -3px 4px rgba(0,0,0,.35),inset 2px 2px 3px rgba(255,255,255,.35)}
 .logo i:first-child{margin-left:0}
-.logo i:nth-child(1){background:#e53935}.logo i:nth-child(2){background:#f5c518}.logo i:nth-child(3){background:#2fbf5a}.logo i:nth-child(4){background:#2f6fe0}.logo i:nth-child(5){background:#111;border:1px solid #333}
-nav{position:sticky;top:0;z-index:5;background:rgba(5,6,7,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;letter-spacing:-.01em;text-decoration:none}
-nav .links{margin-left:auto;display:flex;gap:18px;font-size:.92rem}
-nav .links a{color:var(--muted);text-decoration:none}nav .links a:hover{color:var(--ink)}
+.logo i:nth-child(1){background:#e53935}.logo i:nth-child(2){background:#f5c518}.logo i:nth-child(3){background:#2fbf5a}.logo i:nth-child(4){background:#2f6fe0}.logo i:nth-child(5){background:#111}
+nav{position:absolute;top:0;left:0;right:0;z-index:5}
+nav .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;text-decoration:none}
+nav .links{margin-left:auto;display:flex;gap:18px;font-size:.92rem;font-weight:500}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
 @media(max-width:640px){nav .links a.opt{display:none}}
-.hero{background:radial-gradient(80% 70% at 50% 0,rgba(47,210,122,.12),transparent 70%)}
-.hero .wrap{padding-top:56px;padding-bottom:40px;text-align:center}
-.badge{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;align-items:center;background:rgba(240,184,74,.12);color:var(--amber);border:1px solid rgba(240,184,74,.35);border-radius:99px;padding:5px 14px;font-size:.8rem;font-weight:600}
-.hero .logo{--s:34px;margin:22px 0 8px}
-h1{font-weight:800;font-size:clamp(2.2rem,6.4vw,4rem);line-height:1.04;letter-spacing:-.03em;margin:8px auto 14px;max-width:14em}
-h1 span{color:var(--green)}
-.lead{color:var(--muted);font-size:clamp(1rem,2.4vw,1.15rem);margin:0 auto 26px;max-width:36em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none}
-.btn.green{background:var(--green);color:#03170b}
-.btn.ghost{border:1.5px solid var(--rule);color:var(--ink)}
-.note{color:var(--muted);font-size:.85rem;margin:14px 0 0}
-.shot{margin:40px auto 0;border-radius:14px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 40px 80px -30px #000,0 0 0 6px rgba(255,255,255,.02);background:#07090b}
-.shot img{width:100%;height:auto}
-.cap{color:var(--muted);font-size:.85rem;margin:10px 0 0}
-section{padding:64px 0}
-.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700;margin:0}
-h2{font-weight:800;font-size:clamp(1.6rem,4.2vw,2.3rem);line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px}
-.head{max-width:680px;margin-bottom:26px}.head p{color:var(--muted);margin:0}
-/* screenshots */
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.gal figure{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
-.gal a{display:block}
-.gal img{width:100%;height:auto;aspect-ratio:1600/840;object-fit:cover;background:#07090b}
-.gal figcaption{padding:12px 16px 14px;font-size:.92rem;color:var(--muted)}
-.gal figcaption b{color:var(--ink);font-weight:600;display:block;font-size:1rem}
-@media(max-width:760px){.gal{grid-template-columns:1fr}}
-/* features */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.f{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px}
-.f .ic{font-size:1.4rem;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.05)}
-.f h3{margin:12px 0 6px;font-size:1.06rem}
-.f ul{margin:0;padding-left:18px;color:var(--muted);font-size:.94rem}.f li{margin:3px 0}
-.f p{margin:0;color:var(--muted);font-size:.94rem}
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:90px 20px 40px;background:linear-gradient(180deg,#ff9a56 0%,#e9775f 30%,#c9477a 62%,rgb(42,22,64) 100%)}
+.hero small{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;opacity:.92}
+.hero h1{font-weight:800;font-size:clamp(2.6rem,9vw,5.8rem);line-height:.96;letter-spacing:-.045em;margin:14px 0 16px}
+.hero p{max-width:34em;margin:0 auto;font-size:clamp(1rem,2.4vw,1.15rem);opacity:.94}
+.badge{display:inline-block;margin-top:20px;background:rgba(0,0,0,.22);border-radius:99px;padding:5px 14px;font-size:.8rem;font-weight:600}
+.down{display:inline-block;margin-top:26px;font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.story{display:grid;grid-template-columns:250px 1fr;gap:44px;padding-bottom:30px}
+.clock{position:sticky;top:30px;height:max-content;padding-top:46px}
+.clock .t{font:700 clamp(2.2rem,4vw,3rem)/1 "JetBrains Mono",monospace;letter-spacing:-.04em;white-space:nowrap}
+.clock .l{opacity:.72;margin-top:8px;font-size:.92rem}
+.clock .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
+.clock .bar i{display:block;height:100%;width:10%;background:#ffd166;transition:width .4s}
+.ev{min-height:64vh;display:flex;flex-direction:column;justify-content:center;padding:34px 0 34px 30px;border-left:2px dashed rgba(255,255,255,.18);position:relative}
+.ev::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 6px rgba(255,209,102,.2)}
+.ev .time{font:700 .95rem "JetBrains Mono",monospace;color:#ffd166}
+.ev h2{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.12;letter-spacing:-.02em;margin:6px 0 8px}
+.ev p{margin:0;opacity:.84;max-width:36em}
+.ev figure{margin:18px 0 0}
+.ev img{width:100%;height:auto;border-radius:14px;box-shadow:0 30px 60px -25px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.12)}
+.ev figcaption{font-size:.8rem;opacity:.6;margin-top:8px}
+.ev.small{min-height:40vh}
+h3.sec{font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
+.eyebrow{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:#ffd166;margin:0}
+.block{padding:60px 0}
+.lead{opacity:.8;margin:0 0 24px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px}
+.card h4{margin:0 0 6px;font-size:1.02rem}
+.card ul{margin:0;padding-left:18px;opacity:.8;font-size:.93rem}.card li{margin:2px 0}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:580px){.grid{grid-template-columns:1fr}}
-/* status */
-.status{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:860px){.status{grid-template-columns:1fr}}
-.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;letter-spacing:.02em}
-.pill.g{background:rgba(47,210,122,.14);color:var(--green)}.pill.y{background:rgba(240,184,74,.16);color:var(--amber)}.pill.b{background:rgba(91,156,255,.15);color:var(--blue)}
-.status .f h3{margin-top:10px}
-/* video */
-.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--rule);padding:0;border-radius:16px;overflow:hidden;background:#000;cursor:pointer}
-.video img{width:100%;height:100%;object-fit:cover;opacity:.55}
-.video .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.video .pb svg{width:30px;height:30px;fill:#03170b;margin-left:5px}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.pill.y{background:rgba(255,209,102,.18);color:#ffd166}.pill.b{background:rgba(140,180,255,.18);color:#a9c6ff}.pill.g{background:rgba(120,230,170,.16);color:#8ef0b8}
+.card p{margin:0;opacity:.8;font-size:.93rem}
+.note{opacity:.6;font-size:.85rem;margin:14px 0 0}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.12);padding:0;border-radius:16px;overflow:hidden;background:#000;cursor:pointer}
+.video img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.video .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#ffd166;display:grid;place-items:center}
+.video .pb svg{width:30px;height:30px;fill:#2a1640;margin-left:5px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.who{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:760px){.who{grid-template-columns:1fr}}
-.contact{text-align:center;background:radial-gradient(60% 90% at 50% 0,rgba(47,210,122,.1),transparent 70%)}
-.contact p{color:var(--muted);max-width:36em;margin:0 auto 20px}
-footer{border-top:1px solid var(--rule);padding:24px 0;color:var(--muted);font-size:.88rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-/* partner form */
-.contact-form{background:radial-gradient(60% 90% at 50% 0,rgba(47,210,122,.08),transparent 70%)}
-.partner{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}
-@media(max-width:860px){.partner{grid-template-columns:1fr}}
-.partner .perks{margin:14px 0 0;padding-left:18px;color:var(--muted)}.partner .perks li{margin:5px 0}
-form.pf{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.contact{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.contact ul{padding-left:18px;opacity:.85;margin:14px 0 0}.contact li{margin:6px 0}
+form.pf{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 form.pf .full{grid-column:1/-1}
 @media(max-width:560px){form.pf{grid-template-columns:1fr}}
 form.pf label{display:block;font-size:.85rem;font-weight:600;margin-bottom:5px}
-form.pf label small{color:var(--muted);font-weight:400}
-form.pf select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#080a0c;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;appearance:auto}
-form.pf input,form.pf textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#080a0c;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px}
+form.pf label small{opacity:.6;font-weight:400}
+form.pf input,form.pf textarea,form.pf select{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:10px 12px}
+form.pf select option{color:#111}
 form.pf textarea{min-height:90px;resize:vertical}
-form.pf input:focus,form.pf textarea:focus{outline:2px solid rgba(47,210,122,.5);border-color:transparent}
-form.pf .row{display:flex;flex-wrap:wrap;gap:10px}
-form.pf button{border:0;cursor:pointer;font:inherit}
-form.pf button.ghost{background:transparent;border:1.5px solid var(--rule)}
-form.pf .err:empty{display:none}
-form.pf .err{color:#ff8a80;font-size:.88rem;min-height:1.2em;margin:0}
-form.pf .fine{color:var(--muted);font-size:.8rem;margin:0}
+form.pf input:focus,form.pf textarea:focus,form.pf select:focus{outline:2px solid rgba(255,209,102,.6);border-color:transparent}
+form.pf button{font:700 1rem "Inter",sans-serif;background:#ffd166;color:#2a1640;border:0;border-radius:12px;padding:14px;cursor:pointer;width:100%}
+form.pf .err{color:#ffb4a8;font-size:.88rem;margin:0}form.pf .err:empty{display:none}
+form.pf .fine{opacity:.6;font-size:.8rem;margin:0}
+footer{text-align:center;opacity:.55;font-size:.85rem;padding:26px 20px}
+@media(max-width:760px){
+ .story{grid-template-columns:1fr;gap:0}
+ .clock{top:0;z-index:4;padding:12px 20px;margin:0 -20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;box-shadow:0 10px 20px -12px rgba(0,0,0,.6)}
+ .clock .t{font-size:2.1rem}.clock .bar{flex-basis:100%;margin-top:4px}
+ .ev,.ev.small{min-height:auto;padding:38px 0 38px 22px}
+}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#top"><span class="logo" style="--s:16px"><i></i><i></i><i></i><i></i><i></i></span>Frame Pro</a>
-  <div class="links"><a href="../">All apps</a><a class="opt" href="#screens">Screens</a><a class="opt" href="#features">Features</a><a class="opt" href="#status">Status</a><a class="opt" href="#partner" data-pick="dealer">Become a partner</a><a href="#contact">Contact</a></div>
+  <a class="brand" href="#top"><span class="logo"><i></i><i></i><i></i><i></i><i></i></span>Frame Pro</a>
+  <div class="links"><a href="../">All apps</a><a class="opt" href="#features">Features</a><a class="opt" href="#status">Status</a><a class="opt" href="#partner" data-pick="dealer">Become a partner</a><a href="#contact" data-pick="owner">Contact</a></div>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <span class="badge">In testing · Version 1.4.1 · Windows</span><br>
-  <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-  <h1>Run your snooker club <span>from one place.</span></h1>
-  <p class="lead">Frame Pro is Windows software for snooker clubs. The counter runs tables and bills, the canteen sells, and the owner sees staff, salaries, expenses and reports. It works without internet at the club.</p>
-  <div class="cta">
-    <a class="btn green" href="#screens">See the screens</a>
-    <a class="btn ghost" href="#contact" data-pick="owner">Ask for a demo</a>
-  </div>
-  <p class="note">Not available for download yet. Frame Pro is being tested before release.</p>
-  <figure class="shot" style="margin-left:0;margin-right:0">
-    <img src="img/board.webp" width="1600" height="840" alt="Frame Pro table board: four snooker tables, two running with live timers and bills, and the open udhaar tabs on the right">
-  </figure>
-  <p class="cap">The table board in Frame Pro 1.4. Demo club and made-up customers.</p>
+<header class="hero" id="top"><div>
+  <small>Frame Pro · snooker club software for Windows</small>
+  <h1>One night<br>at your club.</h1>
+  <p>Follow an evening from opening to closing, and see what Frame Pro does at every hour: tables, bills, udhaar, canteen, staff and the cash count.</p>
+  <div class="badge">In testing · Windows · version 1.4.1</div><br>
+  <a class="down" href="#night">Scroll to start the night ↓</a>
 </div></header>
 
-<section id="screens"><div class="wrap">
-  <div class="head"><p class="eyebrow">Screens</p><h2>What it looks like</h2><p>Real screens from Frame Pro 1.4, taken during testing with a demo club and made-up names. Labels can show in English and Roman Urdu together, as here, or in English only.</p></div>
-  <div class="gal">
-    <figure><a href="img/game-over.webp" target="_blank" rel="noopener"><img src="img/game-over.webp" width="1600" height="840" loading="lazy" alt="Game over window: pick who lost, collect cash now or add it to their tab"></a>
-      <figcaption><b>Game over: loser pays</b>Tap who lost. Collect the cash now, or the amount goes on their tab.</figcaption></figure>
-    <figure><a href="img/canteen.webp" target="_blank" rel="noopener"><img src="img/canteen.webp" width="1600" height="840" loading="lazy" alt="Canteen sale window with items, customer list and paid cash, paid online or on tab buttons"></a>
-      <figcaption><b>Canteen sales</b>Tap items, pick the customer, then paid cash, paid online or on tab.</figcaption></figure>
-    <figure><a href="img/dashboard.webp" target="_blank" rel="noopener"><img src="img/dashboard.webp" width="1600" height="840" loading="lazy" alt="Owner dashboard with today's sales, cash, online payments, udhaar, rush hours and earning by table"></a>
-      <figcaption><b>Owner dashboard</b>Today and this month at a glance, rush hours, and a summary to send on WhatsApp.</figcaption></figure>
-    <figure><a href="img/reports.webp" target="_blank" rel="noopener"><img src="img/reports.webp" width="1600" height="840" loading="lazy" alt="Office reports: sales, money received, expenses, salaries still to pay and net profit, day by day"></a>
-      <figcaption><b>Office reports</b>Sales, money received, expenses, salaries and net profit for any dates. Export to Excel or print.</figcaption></figure>
+<div class="wrap story" id="night">
+  <aside class="clock" aria-hidden="true"><div class="t" id="clk">4:00 PM</div><div class="l" id="clk-l">Doors open</div><div class="bar"><i id="clk-bar"></i></div></aside>
+  <div>
+    <section class="ev" data-t="4:00 PM" data-l="Doors open"><div class="time">4:00 PM</div><h2>Ali logs in and starts his shift.</h2><p>Every counter and canteen person has their own login, and the shift starts with the cash in the drawer. Everything Ali does is saved under his name.</p></section>
+    <section class="ev" data-t="7:30 PM" data-l="Peak time"><div class="time">7:30 PM</div><h2>Tables filling up. Peak rates on.</h2><p>Per game or per minute, with a live timer and bill on every table. Snooker, pool or billiards, 1v1 or 2v2. Nothing written on paper.</p>
+      <figure><img src="img/board.webp" width="1600" height="840" loading="lazy" alt="Frame Pro table board with two running tables, live timers and bills"><figcaption>The table board. Demo club and made-up names.</figcaption></figure></section>
+    <section class="ev" data-t="9:10 PM" data-l="Frame over"><div class="time">9:10 PM</div><h2>Hamza loses. Hamza pays.</h2><p>At game over, tap who lost. Collect the cash now, or it goes on his udhaar khata for later. Split the bill or give a discount with the manager PIN.</p>
+      <figure><img src="img/game-over.webp" width="1600" height="840" loading="lazy" alt="Game over window: choose who lost, collect cash now"></figure></section>
+    <section class="ev" data-t="10:20 PM" data-l="Canteen rush"><div class="time">10:20 PM</div><h2>Two cold drinks for Table 1.</h2><p>Canteen sales are a few taps: paid cash, paid online (JazzCash, EasyPaisa, bank) or on the customer's tab. Stock counts itself and warns when it runs low.</p>
+      <figure><img src="img/canteen.webp" width="1600" height="840" loading="lazy" alt="Canteen sale window with items and paid cash, online or on tab"></figure></section>
+    <section class="ev small" data-t="11:15 PM" data-l="Power cut"><div class="time">11:15 PM</div><h2>Lights go out. Every table pauses.</h2><p>One tap on "Pause all" stops every timer, and "Resume all" starts them again. No one pays for time in the dark.</p></section>
+    <section class="ev" data-t="1:00 AM" data-l="Closing"><div class="time">1:00 AM</div><h2>Cash counted. The owner already knows.</h2><p>Ali counts the drawer at the end of his shift. Differences show up as cash alerts, and the owner sees the whole day on the dashboard, or as a summary on WhatsApp.</p>
+      <figure><img src="img/dashboard.webp" width="1600" height="840" loading="lazy" alt="Owner dashboard with today's sales, cash, online payments and udhaar"></figure></section>
+    <section class="ev" data-t="Next day" data-l="Office"><div class="time">NEXT DAY</div><h2>The owner checks the month.</h2><p>Salaries, advances, expenses and net profit for any dates, day by day. Export to Excel or print.</p>
+      <figure><img src="img/reports.webp" width="1600" height="840" loading="lazy" alt="Office reports: sales, expenses, salaries and net profit"></figure></section>
   </div>
-</div></section>
+</div>
 
-<section id="features" style="padding-top:0"><div class="wrap">
-  <div class="head"><p class="eyebrow">Features</p><h2>Built into the Windows app</h2><p>Everything below is in version 1.4.1, which is in testing now.</p></div>
+<section class="block" id="features"><div class="wrap">
+  <p class="eyebrow">Everything in Frame Pro</p><h3 class="sec">The whole club in one app</h3><p class="lead">All of this is in version 1.4.1, which is in testing now.</p>
   <div class="grid">
-    <div class="f"><div class="ic">🎱</div><h3>Tables and games</h3><ul><li>Live timer and bill on every table</li><li>Per game or per minute rates, peak rates</li><li>Snooker, pool and billiards, 1v1 or 2v2</li><li>Pause all tables at once (power cut)</li></ul></div>
-    <div class="f"><div class="ic">🧾</div><h3>Bills and payments</h3><ul><li>Loser pays, or split the bill</li><li>Cash, online (JazzCash, EasyPaisa, bank) or both</li><li>Discounts with a manager PIN, printed receipts</li></ul></div>
-    <div class="f"><div class="ic">👥</div><h3>Customers and udhaar</h3><ul><li>A khata for every customer</li><li>Udhaar list with limits</li><li>Memberships and prepaid cards</li></ul></div>
-    <div class="f"><div class="ic">🥤</div><h3>Canteen</h3><ul><li>Quick item sales</li><li>Stock for the items you choose</li><li>Low stock warnings</li></ul></div>
-    <div class="f"><div class="ic">🏆</div><h3>Bookings and events</h3><ul><li>Table bookings</li><li>Knockout tournaments</li><li>TV screen with live tables for players</li></ul></div>
-    <div class="f"><div class="ic">🔐</div><h3>Staff and shifts</h3><ul><li>Own login for each counter and canteen person</li><li>Cash count at the end of every shift</li><li>Cash alerts for the owner</li></ul></div>
-    <div class="f"><div class="ic">💵</div><h3>Salaries and expenses</h3><ul><li>Salary, advance, bonus and cuts</li><li>Attendance</li><li>Expenses and cash taken from the drawer</li></ul></div>
-    <div class="f"><div class="ic">📊</div><h3>Owner reports</h3><ul><li>Dashboard and net profit</li><li>Export to Excel (CSV) or print</li><li>Day summary on WhatsApp</li></ul></div>
-    <div class="f"><div class="ic">🛡️</div><h3>Safe data</h3><ul><li>Owner, counter and canteen PCs in sync on the club network</li><li>Encrypted data and automatic backups, to a Google Drive, OneDrive or USB folder</li><li>English or Roman Urdu, dark or light colours</li></ul></div>
+    <div class="card"><h4>🎱 Tables and games</h4><ul><li>Live timer and bill on every table</li><li>Per game or per minute, peak rates</li><li>Pause all in a power cut</li></ul></div>
+    <div class="card"><h4>🧾 Bills and payments</h4><ul><li>Loser pays or split the bill</li><li>Cash, online or both</li><li>Manager PIN discounts, printed receipts</li></ul></div>
+    <div class="card"><h4>👥 Customers and udhaar</h4><ul><li>A khata for every customer</li><li>Udhaar limits</li><li>Memberships and prepaid cards</li></ul></div>
+    <div class="card"><h4>🥤 Canteen</h4><ul><li>Quick item sales</li><li>Stock for the items you choose</li><li>Low stock warnings</li></ul></div>
+    <div class="card"><h4>🏆 Bookings and events</h4><ul><li>Table bookings</li><li>Knockout tournaments</li><li>TV screen with live tables</li></ul></div>
+    <div class="card"><h4>🔐 Staff and shifts</h4><ul><li>Own login per counter and canteen person</li><li>Cash count every shift</li><li>Cash alerts for the owner</li></ul></div>
+    <div class="card"><h4>💵 Salaries and expenses</h4><ul><li>Salary, advance, bonus, cuts</li><li>Attendance</li><li>Expenses and drawer withdrawals</li></ul></div>
+    <div class="card"><h4>📊 Owner reports</h4><ul><li>Dashboard and net profit</li><li>Excel (CSV) export or print</li><li>Day summary on WhatsApp</li></ul></div>
+    <div class="card"><h4>🛡️ Safe data</h4><ul><li>Owner, counter and canteen PCs in sync on the club network</li><li>Encrypted data, automatic backups to Google Drive, OneDrive or USB</li><li>English or Roman Urdu, dark or light</li></ul></div>
   </div>
 </div></section>
 
-<section id="status" style="padding-top:0"><div class="wrap">
-  <div class="head"><p class="eyebrow">Status</p><h2>Where Frame Pro is today</h2></div>
-  <div class="status">
-    <div class="f"><span class="pill y">In testing</span><h3>Windows app, version 1.4.1</h3><p>Separate Owner and Staff (counter and canteen) apps with their own installers. Works without internet at the club; the internet is used for license checks. Not released for download yet.</p></div>
-    <div class="f"><span class="pill b">Built, not yet tested on a phone</span><h3>Owner phone app (Android)</h3><p>Lets the owner see today's figures, live tables and reports, straight from the club's own PC. It still has to be tested on real phones.</p></div>
-    <div class="f"><span class="pill g">Planned</span><h3>One view across several clubs</h3><p>For owners with more than one club. Not built yet.</p></div>
+<section class="block" id="status" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Status</p><h3 class="sec">Where Frame Pro is today</h3>
+  <div class="status" style="margin-top:20px">
+    <div class="card"><span class="pill y">In testing</span><h4>Windows app, version 1.4.1</h4><p>Owner and Staff (counter and canteen) apps. Works without internet at the club; the internet is used for license checks. Not released for download yet.</p></div>
+    <div class="card"><span class="pill b">Built, not yet tested on a phone</span><h4>Owner phone app (Android)</h4><p>Today's figures, live tables and reports, straight from the club's own PC. Still to be tested on real phones.</p></div>
+    <div class="card"><span class="pill g">Planned</span><h4>One view across several clubs</h4><p>For owners with more than one club. Not built yet.</p></div>
   </div>
-  <p class="note" style="text-align:left">Made with C#, .NET 8, WPF and SQLite. Windows only for now; there is no web version.</p>
+  <p class="note">Made with C#, .NET 8, WPF and SQLite. Windows only for now; there is no web version.</p>
 </div></section>
 
-<section id="video" style="padding-top:0"><div class="wrap">
-  <div class="head"><p class="eyebrow">Guide</p><h2>Watch the walk-through</h2><p>A step-by-step guide to the app on YouTube, recorded on an earlier test version.</p></div>
+<section class="block" id="video" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">Guide</p><h3 class="sec">Watch the walk-through</h3><p class="lead">A step-by-step guide on YouTube, recorded on an earlier test version.</p>
   <button class="video" data-yt="bbHNT2aQ08Y" aria-label="Play the Frame Pro guide on YouTube"><img src="img/dashboard.webp" alt="" loading="lazy"><span class="pb"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
-  <p style="text-align:center;margin:12px 0 0"><a href="https://youtu.be/bbHNT2aQ08Y" target="_blank" rel="noopener" style="color:var(--green)">Open on YouTube</a></p>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap">
-  <div class="head"><p class="eyebrow">Who it's for</p><h2>Made for the whole club</h2></div>
-  <div class="who">
-    <div class="f"><div class="ic">🏢</div><h3>Club owners</h3><p>Tables, takings, udhaar, staff, salaries and reports in one place.</p></div>
-    <div class="f"><div class="ic">🎱</div><h3>Counter staff</h3><p>Start tables, end games and take payments, each with their own login.</p></div>
-    <div class="f"><div class="ic">🥤</div><h3>Canteen staff</h3><p>A simple screen for selling items and adding them to customers' tabs.</p></div>
-  </div>
-</div></section>
-
-<section id="contact" class="contact-form"><div class="wrap partner">
+<section class="block" id="contact" style="padding-top:0"><div class="wrap contact">
   <div>
     <p class="eyebrow">Get in touch</p>
-    <h2>Club owner or future affiliate? Write to us.</h2>
-    <p style="color:var(--muted);margin:0">Frame Pro is in testing, starting with snooker clubs in Pakistan. Pick what you are contacting us about and we will get back to you.</p>
-    <ul class="perks">
-      <li><b style="color:var(--ink)">Club owners:</b> ask for a demo or ask a question about Frame Pro.</li>
-      <li id="partner"><b style="color:var(--ink)">Become a partner:</b> run a computer shop or know the clubs in your city? As a Frame Pro affiliate you register and renew the clubs you bring, and your own support details are shown to your clubs.</li>
+    <h3 class="sec">Want nights like this at your club?</h3>
+    <p style="opacity:.82;margin:0">Frame Pro is in testing, starting with snooker clubs in Pakistan. Pick what you are contacting us about and we will get back to you.</p>
+    <ul>
+      <li><b>Club owners:</b> ask for a demo or a question about Frame Pro.</li>
+      <li id="partner"><b>Become a partner:</b> run a computer shop or know the clubs in your city? As a Frame Pro affiliate you register and renew the clubs you bring, and your own support details are shown to your clubs.</li>
     </ul>
-    <p style="color:var(--muted);margin:18px 0 0;font-size:.92rem">Or message us directly: <a href="https://wa.me/97335022698" target="_blank" rel="noopener" style="color:var(--green)">WhatsApp +973 35022698</a> · <a href="mailto:cybertech432@gmail.com?subject=Frame%20Pro" style="color:var(--green)">cybertech432@gmail.com</a></p>
   </div>
   <form class="pf" id="pf" novalidate>
     <div class="full"><label for="pf-type">I am contacting you about</label>
@@ -208,21 +181,27 @@ form.pf .fine{color:var(--muted);font-size:.8rem;margin:0}
     <div><label for="pf-biz"><span id="pf-biz-l">Club name</span> <small>(optional)</small></label><input id="pf-biz" name="business"></div>
     <div class="full"><label for="pf-msg">Message <small>(optional)</small></label><textarea id="pf-msg" name="message"></textarea></div>
     <p class="err full" id="pf-err" role="alert"></p>
-    <div class="row full"><button class="btn green" type="submit" data-via="wa">Send on WhatsApp</button><button class="btn ghost" type="submit" data-via="mail">Send by email</button></div>
-    <p class="fine full">Your details go only to us, through your own WhatsApp or email app when you press send. This page does not save them.</p>
+    <div class="full"><button type="submit">Send on WhatsApp</button></div>
+    <p class="fine full">Pressing send opens WhatsApp with your message ready. This page does not save your details.</p>
   </form>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Ikram Arshad · <a href="../">More apps</a></span><span><a href="mailto:cybertech432@gmail.com">cybertech432@gmail.com</a></span></div></footer>
+<footer>© 2026 Ikram Arshad · <a href="../">More apps</a></footer>
 
 <script>
-document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',function(){
-  this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+this.dataset.yt+'?autoplay=1&rel=0" title="Frame Pro guide" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-},{once:true}));
-</script>
-<script>
 (function(){
-  var f=document.getElementById('pf'),err=document.getElementById('pf-err'),type=document.getElementById('pf-type'),via='wa';
+  var evs=[].slice.call(document.querySelectorAll('.ev')),clk=document.getElementById('clk'),lab=document.getElementById('clk-l'),bar=document.getElementById('clk-bar'),box=document.querySelector('.clock');
+  var cols=[[46,24,70],[36,20,64],[28,16,56],[20,13,46],[13,10,34],[9,8,24],[18,24,44]],last=-1,mq=matchMedia('(max-width:760px)');
+  function tick(){var i=0;evs.forEach(function(e,j){if(e.getBoundingClientRect().top<innerHeight*(mq.matches?.3:.4))i=j});
+    if(i===last)return;last=i;var e=evs[i];clk.textContent=e.dataset.t;lab.textContent=e.dataset.l;bar.style.width=((i+1)/evs.length*100)+'%';
+    var c='rgb('+cols[i]+')';document.body.style.background=c;box.style.background=mq.matches?c:''}
+  addEventListener('scroll',tick,{passive:true});mq.addEventListener&&mq.addEventListener('change',function(){last=-1;tick()});tick();
+})();
+document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){
+  this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+this.dataset.yt+'?autoplay=1&rel=0" title="Frame Pro guide" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+},{once:true})});
+(function(){
+  var f=document.getElementById('pf'),err=document.getElementById('pf-err'),type=document.getElementById('pf-type');
   var kinds={
     owner:{title:'Frame Pro for my club',biz:'Club name',bizPh:'e.g. Star Snooker',msgPh:'How many tables? Anything you want to ask?'},
     dealer:{title:'Become an affiliate / partner',biz:'Business',bizPh:'e.g. computer shop',msgPh:'How many clubs do you know? Anything you want to ask?'},
@@ -234,7 +213,6 @@ document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',fun
   document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){pick(a.dataset.pick)})});
   if(location.hash==='#partner')pick('dealer');
   setKind();
-  f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via})});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var v=function(n){return f.elements[n].value.trim()};
@@ -245,9 +223,7 @@ document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',fun
     var lines=['Frame Pro: '+k.title,'Name: '+v('name'),'City: '+v('city'),'Phone: '+v('phone')];
     if(v('business'))lines.push(k.biz+': '+v('business'));
     if(v('message'))lines.push('Message: '+v('message'));
-    var text=lines.join('\n');
-    if(via==='mail')location.href='mailto:cybertech432@gmail.com?subject='+encodeURIComponent('Frame Pro: '+k.title+' ('+v('name')+', '+v('city')+')')+'&body='+encodeURIComponent(text);
-    else window.open('https://wa.me/97335022698?text='+encodeURIComponent(text),'_blank','noopener');
+    window.open('https://wa.me/97335022698?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
   });
 })();
 </script>
