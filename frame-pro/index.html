@@ -87,6 +87,7 @@ h2{font-weight:800;font-size:clamp(1.6rem,4.2vw,2.3rem);line-height:1.15;letter-
 footer{border-top:1px solid var(--rule);padding:24px 0;color:var(--muted);font-size:.88rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 /* partner form */
+.contact-form{background:radial-gradient(60% 90% at 50% 0,rgba(47,210,122,.08),transparent 70%)}
 .partner{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}
 @media(max-width:860px){.partner{grid-template-columns:1fr}}
 .partner .perks{margin:14px 0 0;padding-left:18px;color:var(--muted)}.partner .perks li{margin:5px 0}
@@ -95,6 +96,7 @@ form.pf .full{grid-column:1/-1}
 @media(max-width:560px){form.pf{grid-template-columns:1fr}}
 form.pf label{display:block;font-size:.85rem;font-weight:600;margin-bottom:5px}
 form.pf label small{color:var(--muted);font-weight:400}
+form.pf select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#080a0c;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;appearance:auto}
 form.pf input,form.pf textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#080a0c;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 12px}
 form.pf textarea{min-height:90px;resize:vertical}
 form.pf input:focus,form.pf textarea:focus{outline:2px solid rgba(47,210,122,.5);border-color:transparent}
@@ -109,7 +111,7 @@ form.pf .fine{color:var(--muted);font-size:.8rem;margin:0}
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><span class="logo" style="--s:16px"><i></i><i></i><i></i><i></i><i></i></span>Frame Pro</a>
-  <div class="links"><a href="../">All apps</a><a class="opt" href="#screens">Screens</a><a class="opt" href="#features">Features</a><a class="opt" href="#status">Status</a><a class="opt" href="#partner">Partner</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="../">All apps</a><a class="opt" href="#screens">Screens</a><a class="opt" href="#features">Features</a><a class="opt" href="#status">Status</a><a class="opt" href="#partner" data-pick="dealer">Become a partner</a><a href="#contact">Contact</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -119,7 +121,7 @@ form.pf .fine{color:var(--muted);font-size:.8rem;margin:0}
   <p class="lead">Frame Pro is Windows software for snooker clubs. The counter runs tables and bills, the canteen sells, and the owner sees staff, salaries, expenses and reports. It works without internet at the club.</p>
   <div class="cta">
     <a class="btn green" href="#screens">See the screens</a>
-    <a class="btn ghost" href="#contact">Ask for a demo</a>
+    <a class="btn ghost" href="#contact" data-pick="owner">Ask for a demo</a>
   </div>
   <p class="note">Not available for download yet. Frame Pro is being tested before release.</p>
   <figure class="shot" style="margin-left:0;margin-right:0">
@@ -182,33 +184,33 @@ form.pf .fine{color:var(--muted);font-size:.8rem;margin:0}
   </div>
 </div></section>
 
-<section id="partner" style="padding-top:0"><div class="wrap partner">
+<section id="contact" class="contact-form"><div class="wrap partner">
   <div>
-    <p class="eyebrow">Become a partner</p>
-    <h2>Sell Frame Pro in your city</h2>
-    <p style="color:var(--muted);margin:0">Run a computer shop, sell software or know the snooker clubs near you? Become a Frame Pro dealer. Fill in the form and we will contact you with the details.</p>
-    <ul class="perks"><li>Register and renew the clubs you bring with the Frame Pro Dealer app</li><li>Your own support details are shown to your clubs</li></ul>
+    <p class="eyebrow">Get in touch</p>
+    <h2>Club owner or future dealer? Write to us.</h2>
+    <p style="color:var(--muted);margin:0">Frame Pro is in testing, starting with snooker clubs in Pakistan. Pick what you are contacting us about and we will get back to you.</p>
+    <ul class="perks">
+      <li><b style="color:var(--ink)">Club owners:</b> ask for a demo or ask a question about Frame Pro.</li>
+      <li id="partner"><b style="color:var(--ink)">Become a partner:</b> run a computer shop or know the clubs in your city? As a dealer you register and renew the clubs you bring with the Frame Pro Dealer app, and your own support details are shown to your clubs.</li>
+    </ul>
+    <p style="color:var(--muted);margin:18px 0 0;font-size:.92rem">Or message us directly: <a href="https://wa.me/97335022698" target="_blank" rel="noopener" style="color:var(--green)">WhatsApp +973 35022698</a> · <a href="mailto:cybertech432@gmail.com?subject=Frame%20Pro" style="color:var(--green)">cybertech432@gmail.com</a></p>
   </div>
   <form class="pf" id="pf" novalidate>
+    <div class="full"><label for="pf-type">I am contacting you about</label>
+      <select id="pf-type" name="type">
+        <option value="owner">Frame Pro for my club (club owner)</option>
+        <option value="dealer">Becoming a dealer / partner</option>
+        <option value="other">Something else</option>
+      </select></div>
     <div><label for="pf-name">Your name</label><input id="pf-name" name="name" autocomplete="name" required></div>
     <div><label for="pf-city">City</label><input id="pf-city" name="city" autocomplete="address-level2" required></div>
     <div><label for="pf-phone">Phone or WhatsApp</label><input id="pf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-    <div><label for="pf-biz">Business <small>(optional)</small></label><input id="pf-biz" name="business" placeholder="e.g. computer shop"></div>
-    <div class="full"><label for="pf-msg">Message <small>(optional)</small></label><textarea id="pf-msg" name="message" placeholder="How many clubs do you know? Anything you want to ask?"></textarea></div>
+    <div><label for="pf-biz"><span id="pf-biz-l">Club name</span> <small>(optional)</small></label><input id="pf-biz" name="business"></div>
+    <div class="full"><label for="pf-msg">Message <small>(optional)</small></label><textarea id="pf-msg" name="message"></textarea></div>
     <p class="err full" id="pf-err" role="alert"></p>
     <div class="row full"><button class="btn green" type="submit" data-via="wa">Send on WhatsApp</button><button class="btn ghost" type="submit" data-via="mail">Send by email</button></div>
     <p class="fine full">Your details go only to us, through your own WhatsApp or email app when you press send. This page does not save them.</p>
   </form>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap">
-  <p class="eyebrow">Get in touch</p>
-  <h2>Want Frame Pro for your club?</h2>
-  <p>Frame Pro is in testing, starting with snooker clubs in Pakistan. Message us for a demo, or use the partner form above to become a dealer.</p>
-  <div class="cta">
-    <a class="btn green" href="https://wa.me/97335022698" target="_blank" rel="noopener">WhatsApp +973 35022698</a>
-    <a class="btn ghost" href="mailto:cybertech432@gmail.com?subject=Frame%20Pro">Email cybertech432@gmail.com</a>
-  </div>
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Ikram Arshad · <a href="../">More apps</a></span><span><a href="mailto:cybertech432@gmail.com">cybertech432@gmail.com</a></span></div></footer>
@@ -220,19 +222,31 @@ document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',fun
 </script>
 <script>
 (function(){
-  var f=document.getElementById('pf'),err=document.getElementById('pf-err'),via='wa';
+  var f=document.getElementById('pf'),err=document.getElementById('pf-err'),type=document.getElementById('pf-type'),via='wa';
+  var kinds={
+    owner:{title:'Frame Pro for my club',biz:'Club name',bizPh:'e.g. Star Snooker',msgPh:'How many tables? Anything you want to ask?'},
+    dealer:{title:'Become a dealer / partner',biz:'Business',bizPh:'e.g. computer shop',msgPh:'How many clubs do you know? Anything you want to ask?'},
+    other:{title:'Question',biz:'Club or business',bizPh:'',msgPh:'Your question'}
+  };
+  function setKind(){var k=kinds[type.value];document.getElementById('pf-biz-l').textContent=k.biz;f.elements.business.placeholder=k.bizPh;f.elements.message.placeholder=k.msgPh}
+  type.addEventListener('change',setKind);
+  function pick(v){if(kinds[v]){type.value=v;setKind()}}
+  document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){pick(a.dataset.pick)})});
+  if(location.hash==='#partner')pick('dealer');
+  setKind();
   f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via})});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var v=function(n){return f.elements[n].value.trim()};
-    var miss=[['name','your name'],['city','your city'],['phone','your phone or WhatsApp number']].filter(function(x){return !v(x[0])}).map(function(x){return x[1]});
-    if(miss.length){err.textContent='Please add '+miss.join(', ')+'.';f.elements[['name','city','phone'].find(function(n){return !v(n)})].focus();return}
+    var need=[['name','your name'],['city','your city'],['phone','your phone or WhatsApp number']].filter(function(x){return !v(x[0])});
+    if(need.length){err.textContent='Please add '+need.map(function(x){return x[1]}).join(', ')+'.';f.elements[need[0][0]].focus();return}
     err.textContent='';
-    var lines=['Frame Pro partner request','Name: '+v('name'),'City: '+v('city'),'Phone: '+v('phone')];
-    if(v('business'))lines.push('Business: '+v('business'));
+    var k=kinds[type.value];
+    var lines=['Frame Pro: '+k.title,'Name: '+v('name'),'City: '+v('city'),'Phone: '+v('phone')];
+    if(v('business'))lines.push(k.biz+': '+v('business'));
     if(v('message'))lines.push('Message: '+v('message'));
     var text=lines.join('\n');
-    if(via==='mail')location.href='mailto:cybertech432@gmail.com?subject='+encodeURIComponent('Frame Pro partner: '+v('name')+', '+v('city'))+'&body='+encodeURIComponent(text);
+    if(via==='mail')location.href='mailto:cybertech432@gmail.com?subject='+encodeURIComponent('Frame Pro: '+k.title+' ('+v('name')+', '+v('city')+')')+'&body='+encodeURIComponent(text);
     else window.open('https://wa.me/97335022698?text='+encodeURIComponent(text),'_blank','noopener');
   });
 })();
