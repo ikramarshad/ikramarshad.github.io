@@ -40,12 +40,18 @@ button{margin-top:20px;width:100%;padding:12px;border:0;border-radius:12px;backg
   <div class="c"><b id="home-visitors">…</b><span>Main site: different people</span></div>
 </div>
 
+<h2>Frame Pro page</h2>
+<div class="grid">
+  <div class="c"><b id="fp-visits">…</b><span>Page opens</span></div>
+  <div class="c"><b id="fp-visitors">…</b><span>Different people</span></div>
+</div>
+
 <button onclick="load()">Refresh</button>
 <p class="note">Installs are counted by Google: Play Console › Grow users › Store listing acquisition shows store visitors and installs; ad taps are tagged utm_source=meta_ad.</p>
 </main>
 <script>
 try{localStorage.setItem('ak-nocount','1')}catch(e){}
-const NS='ikramarshad-github-io',keys=['ak-visits','ak-visitors','ak-visits-ad','home-visits','home-visitors','play-clicks','play-clickers','play-clicks-ad'];
+const NS='ikramarshad-github-io',keys=['ak-visits','ak-visitors','ak-visits-ad','home-visits','home-visitors','play-clicks','play-clickers','play-clicks-ad','fp-visits','fp-visitors'];
 async function get(k){try{const r=await fetch('https://abacus.jasoncameron.dev/get/'+NS+'/'+k,{cache:'no-store'});if(r.status===404)return 0;const j=await r.json();return j.value||0}catch(e){return null}}
 async function load(){
   const v={};await Promise.all(keys.map(async k=>{v[k]=await get(k);document.getElementById(k).textContent=v[k]==null?'?':v[k].toLocaleString()}));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Apps by Ikram Arshad</title>
-<meta name="description" content="Small, private, useful apps by Ikram Arshad (Schatz): Apna Khata, a daily money book, and Nearby Nest, Wi-Fi file sharing between Android and Windows.">
+<meta name="description" content="Small, private, useful apps by Ikram Arshad (Schatz): Apna Khata, a daily money book, Nearby Nest, Wi-Fi file sharing between Android and Windows, and Frame Pro, snooker club management.">
 <meta property="og:title" content="Apps by Ikram Arshad">
 <meta property="og:description" content="Apna Khata and Nearby Nest: small apps that keep your data on your own devices.">
 <meta property="og:type" content="website">
@@ -57,6 +57,16 @@ header p{color:var(--muted);font-size:1.15rem;max-width:34em;margin:18px 0 0}
 @media (prefers-color-scheme:dark){.app{--c:#ff8a80}.app.nest{--c:#6cd3c4}}
 .go::after{content:" →";transition:margin .2s}
 .app:hover .go::after{margin-left:4px}
+.app.frame{--c:#0f6b45;--tint:#0b3b24;grid-column:1/-1}
+.frame .art{background:radial-gradient(90% 120% at 60% 0,#0f5132,#0b3b24 60%,#062416);border-bottom:8px solid #5a3a1e;display:flex;gap:12px;align-items:center;justify-content:center;padding:0 24px}
+.frame .tb{width:150px;height:96px;border-radius:10px;border:6px solid #5a3a1e;background:radial-gradient(circle at 50% 40%,#16804f,#0c5233);color:#eaf3ec;font:600 .72rem/1.3 system-ui;padding:8px;box-shadow:0 14px 30px -14px #000}
+.frame .tb.vip{background:radial-gradient(circle at 50% 40%,#2d4fb5,#16296a)}
+.frame .tb b{display:block;font:500 1.15rem ui-monospace,monospace;margin-top:12px}
+.frame .tb.free b{opacity:.45}
+@media (max-width:760px){.frame .tb:nth-child(n+3){display:none}}
+.ballicon{width:56px;height:56px;border-radius:14px;flex:none;background:#0b3b24;display:grid;place-items:center}
+.ballicon::after{content:"";width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a 0 12%,#c8102e 40%,#7a0a1b 100%)}
+@media (prefers-color-scheme:dark){.app.frame{--c:#6cd3a0}}
 
 footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:.92rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
@@ -66,8 +76,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
 <body>
 <header class="wrap">
   <p class="eyebrow">Ikram Arshad · Schatz</p>
-  <h1>Small apps that keep your things on your own devices.</h1>
-  <p>No accounts, no cloud copies of your data. Pick an app to learn more.</p>
+  <h1>Small, useful apps for everyday life and small business.</h1>
+  <p>Built to keep things simple and your data in your hands. Pick an app to learn more.</p>
 </header>
 
 <main class="wrap apps">
@@ -94,6 +104,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
       <p>Send files, folders and text between Android phones and Windows PCs on the same Wi-Fi. Pair once with a PIN; transfers are encrypted and go straight between your devices.</p>
       <ul class="tags"><li>Android</li><li>Windows</li><li>Encrypted</li></ul>
       <span class="go">See Nearby Nest</span>
+    </div>
+  </a>
+  <a class="app frame" href="frame-pro/">
+    <div class="art" aria-hidden="true">
+      <div class="tb">Table 1 · Playing<b>00:42:10</b></div>
+      <div class="tb free">Table 2 · Free<b>00:00:00</b></div>
+      <div class="tb vip">VIP 3 · Playing<b>01:05:33</b></div>
+      <div class="tb">Table 4 · Loser pays<b>00:18:47</b></div>
+    </div>
+    <div class="body">
+      <div class="title"><span class="ballicon"></span><div><h2>Frame Pro</h2><small>Snooker club management · Windows</small></div></div>
+      <p>Runs a snooker club: live table board with timers, customer bills and udhaar, staff, salaries, memberships, canteen and owner reports. Works offline.</p>
+      <ul class="tags"><li>In testing</li><li>Windows</li><li>Android soon</li></ul>
+      <span class="go">See Frame Pro</span>
     </div>
   </a>
 </main>

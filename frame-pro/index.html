@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-count="fp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame Pro: snooker club management software</title>
+<meta name="description" content="Frame Pro runs a snooker club: live table board with timers, customer bills and udhaar, staff, salaries, memberships, canteen and reports. Windows, works offline. In testing.">
+<meta property="og:title" content="Frame Pro: snooker club management software">
+<meta property="og:description" content="Tables, bills, staff, salaries and memberships for snooker clubs. Windows, works offline. In testing.">
+<meta property="og:image" content="https://i.ytimg.com/vi/bbHNT2aQ08Y/hqdefault.jpg">
+<meta name="theme-color" content="#0b3b24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3b24'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23c8102e'/%3E%3Ccircle cx='27' cy='27' r='4' fill='%23fff' opacity='.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--felt:#0b3b24;--felt2:#0f5132;--wood:#5a3a1e;--gold:#e0b34a;--red:#c8102e;--ink:#eaf3ec;--muted:#a9c3b2;--card:rgba(255,255,255,.05);--rule:rgba(255,255,255,.12);--serif:"Fraunces",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#07150e;color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,21,14,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.15rem var(--serif);text-decoration:none}
+.ball{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a 0 12%,var(--red) 40%,#7a0a1b 100%);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+nav .links{margin-left:auto;display:flex;gap:18px;font-size:.92rem}
+nav .links a{color:var(--muted);text-decoration:none}nav .links a:hover{color:var(--ink)}
+@media(max-width:600px){nav .links a:not(:last-child){display:none}}
+.hero{background:radial-gradient(90% 80% at 70% 10%,var(--felt2),var(--felt) 55%,#062416);border-bottom:10px solid var(--wood);box-shadow:inset 0 -4px 0 #3b2412}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:60px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(224,179,74,.14);color:var(--gold);border:1px solid rgba(224,179,74,.35);border-radius:99px;padding:4px 12px;font-size:.8rem;font-weight:600}
+h1{font:700 clamp(2.3rem,6vw,3.8rem)/1.04 var(--serif);margin:16px 0 12px}
+h1 span{color:var(--gold)}
+.lead{color:var(--muted);font-size:1.12rem;margin:0 0 24px;max-width:32em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn.gold{background:var(--gold);color:#1d1404}
+.btn.ghost{border:1.5px solid var(--rule);color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.9rem}
+.facts li::before{content:"● ";color:var(--gold)}
+/* table board mock */
+.board{background:#0d1f16;border:1px solid var(--rule);border-radius:18px;padding:16px;box-shadow:0 30px 60px -30px #000}
+.board-top{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.board-top b{color:var(--ink);font-size:.95rem}
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t{position:relative;border-radius:12px;padding:12px;border:6px solid var(--wood);background:radial-gradient(circle at 50% 40%,#16804f,#0c5233);min-height:118px;font-size:.8rem}
+.t.vip{background:radial-gradient(circle at 50% 40%,#2d4fb5,#16296a)}
+.t .n{font-weight:600}.t .st{float:right;font-size:.7rem;padding:1px 8px;border-radius:99px;background:rgba(0,0,0,.35)}
+.t .st.on{background:var(--gold);color:#1d1404}
+.t .clock{font:500 1.35rem var(--mono);margin-top:10px;letter-spacing:.02em}
+.t .amt{color:#d8f5e3}
+.t.free .clock{opacity:.45}
+.board-foot{display:flex;gap:8px;margin-top:12px;font-size:.78rem}
+.board-foot span{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:4px 10px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+section{padding:68px 0}
+.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0}
+h2{font:700 clamp(1.7rem,4.4vw,2.4rem)/1.12 var(--serif);margin:8px 0 12px}
+.head{max-width:660px;margin-bottom:28px}.head p{color:var(--muted);margin:0}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:18px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 30px 60px -30px #000}
+.video img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+.video .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.video .pb svg{width:32px;height:32px;fill:#fff;margin-left:5px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.f{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px}
+.f .ic{font-size:1.5rem}.f h3{margin:8px 0 6px;font-size:1.08rem}.f p{margin:0;color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .f ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}.two .f li{margin:4px 0}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.pill.y{background:rgba(224,179,74,.18);color:var(--gold)}.pill.g{background:rgba(108,211,150,.15);color:#8be3ae}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.who{grid-template-columns:1fr}}
+.contact{text-align:center;background:radial-gradient(70% 90% at 50% 0,var(--felt2),transparent 70%)}
+.contact p{color:var(--muted);max-width:34em;margin:0 auto 20px}
+footer{border-top:1px solid var(--rule);padding:24px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="ball"></span>Frame Pro</a>
+  <div class="links"><a href="../">All apps</a><a href="#video">Video</a><a href="#features">Features</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="badge">In testing · Version 1.4.1 · Windows</span>
+    <h1>Run your snooker club from <span>one counter.</span></h1>
+    <p class="lead">Frame Pro handles tables and games at the counter, customer bills, staff, salaries and memberships. Made for snooker club owners, their counter and canteen staff, and the dealers who resell it.</p>
+    <div class="cta">
+      <a class="btn gold" href="#video">▶ Watch the guide</a>
+      <a class="btn ghost" href="#contact">Ask for a demo</a>
+    </div>
+    <ul class="facts"><li>Works offline</li><li>Encrypted data and backups</li><li>Sync between club PCs</li></ul>
+  </div>
+  <div class="board" aria-hidden="true">
+    <div class="board-top"><b>Table board</b><span>Evening · peak rate on</span></div>
+    <div class="tables">
+      <div class="t"><span class="n">Table 1</span><span class="st on">Playing</span><div class="clock">00:42:10</div><div class="amt">Per minute · Rs 840</div></div>
+      <div class="t free"><span class="n">Table 2</span><span class="st">Free</span><div class="clock">00:00:00</div><div class="amt">Ready</div></div>
+      <div class="t vip"><span class="n">VIP 3</span><span class="st on">Playing</span><div class="clock">01:05:33</div><div class="amt">Per game · Frame 4</div></div>
+      <div class="t"><span class="n">Table 4</span><span class="st on">Loser pays</span><div class="clock">00:18:47</div><div class="amt">Ali vs Bilal</div></div>
+    </div>
+    <div class="board-foot"><span>Bills due: 3</span><span>Canteen: Rs 1,250</span><span>Shift: Usman</span></div>
+  </div>
+</div></header>
+
+<section id="video"><div class="wrap">
+  <div class="head"><p class="eyebrow">Guide</p><h2>See Frame Pro at work</h2><p>A walk-through of the app on YouTube.</p></div>
+  <button class="video" data-yt="bbHNT2aQ08Y" aria-label="Play the Frame Pro guide"><img src="https://i.ytimg.com/vi/bbHNT2aQ08Y/hqdefault.jpg" alt="" loading="lazy"><span class="pb"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+  <p style="text-align:center;margin:12px 0 0"><a href="https://youtu.be/bbHNT2aQ08Y" target="_blank" rel="noopener" style="color:var(--gold)">Open on YouTube</a></p>
+</div></section>
+
+<section id="features" style="padding-top:0"><div class="wrap">
+  <div class="head"><p class="eyebrow">Working now</p><h2>Everything the counter needs</h2></div>
+  <div class="grid">
+    <div class="f"><div class="ic">⏱️</div><h3>Live table board</h3><p>Timers on every table, per-game or per-minute rates, peak rates and "loser pays".</p></div>
+    <div class="f"><div class="ic">🧾</div><h3>Bills and udhaar</h3><p>Customer tabs, cash and online payments, and receipts.</p></div>
+    <div class="f"><div class="ic">👥</div><h3>Staff and salaries</h3><p>Staff logins, shifts with a cash count, attendance, salaries and expenses.</p></div>
+    <div class="f"><div class="ic">🎟️</div><h3>Members and more</h3><p>Memberships, canteen sales and stock, bookings and tournaments.</p></div>
+    <div class="f"><div class="ic">📊</div><h3>Owner reports</h3><p>Reports for the owner, encrypted data and backups, and sync between club PCs.</p></div>
+    <div class="f"><div class="ic">🔑</div><h3>Four apps, one system</h3><p>Separate Owner, Staff, Developer and Dealer apps, with online licensing.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="two">
+    <div class="f"><h3>In progress <span class="pill y">Coming</span></h3><ul><li>Android apps for Owner, Developer and Dealer: built, testing on real phones is next</li><li>One view across several clubs: planned</li></ul></div>
+    <div class="f"><h3>Platforms <span class="pill g">Windows</span></h3><ul><li>Windows desktop app, works offline; the internet is only needed for licensing</li><li>Android in testing</li><li>Built with C#, .NET 8, WPF, SQLite and Firebase</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><p class="eyebrow">Who it's for</p><h2>Made for the whole club</h2></div>
+  <div class="who">
+    <div class="f"><div class="ic">🏢</div><h3>Club owners</h3><p>See tables, takings, staff and reports in one place.</p></div>
+    <div class="f"><div class="ic">🎱</div><h3>Counter and canteen staff</h3><p>Start tables, take payments and sell from the canteen, each with their own login.</p></div>
+    <div class="f"><div class="ic">🤝</div><h3>Dealers</h3><p>Resell Frame Pro with your own Dealer app and online licences.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <p class="eyebrow">Get in touch</p>
+  <h2>Want Frame Pro for your club?</h2>
+  <p>Frame Pro is in testing, starting with clubs in Pakistan. Email us for a demo or to become a dealer.</p>
+  <a class="btn gold" href="mailto:cybertech432@gmail.com?subject=Frame%20Pro">Email cybertech432@gmail.com</a>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Ikram Arshad · <a href="../">More apps</a></span><span><a href="mailto:cybertech432@gmail.com">cybertech432@gmail.com</a></span></div></footer>
+
+<script>
+document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',function(){
+  this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+this.dataset.yt+'?autoplay=1&rel=0" title="Frame Pro guide" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+},{once:true}));
+</script>
+<script src="../js/count.js" defer></script>
+</body>
+</html>
