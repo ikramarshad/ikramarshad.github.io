@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Starden: photos, videos and files in one encrypted vault</title>
 <meta name="description" content="Starden keeps your photos, videos and files locked in one encrypted file, with up to three passwords and its own password keyboard. In development for Android.">
-<meta property="og:title" content="Starden: a vault with a star that won't peek">
+<meta property="og:title" content="Starden: photos, videos and files in one encrypted vault">
 <meta property="og:description" content="Photos, videos and files in one encrypted file. Up to three passwords, its own keyboard, no internet permission. In development.">
 <meta property="og:image" content="https://ikramarshad.github.io/starden/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -76,17 +76,6 @@ section{padding:72px 0}
 .head p{color:var(--muted);margin:12px 0 0}
 .head .eyebrow{color:var(--mint);margin:0 0 10px}
 
-/* the star */
-.star{background:var(--night-2);border-bottom:1px solid var(--rule)}
-.star .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-@media (max-width:860px){.star .wrap{grid-template-columns:1fr}}
-@media (max-width:520px){.moods{grid-template-columns:repeat(2,1fr) !important}}
-.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0;padding:0;list-style:none}
-.moods li{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:12px 8px 14px;text-align:center;font-size:.86rem;color:var(--muted)}
-.moods img{width:84px;height:84px;margin:0 auto 6px;border-radius:12px}
-.moods b{display:block;color:var(--ink);font-size:.95rem}
-.star video{width:260px;margin:0 auto;border-radius:22px;border:6px solid #1d2435;box-shadow:0 30px 60px -20px #000}
-
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.grid{grid-template-columns:1fr}}
@@ -96,8 +85,8 @@ section{padding:72px 0}
 .f h3{font-size:1.2rem;margin-bottom:6px}
 .f p{margin:0;color:var(--muted);font-size:.96rem}
 
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0;padding:0;list-style:none}
-@media (max-width:860px){.shots{grid-template-columns:repeat(2,1fr)}}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);max-width:820px;gap:18px;margin:0;padding:0;list-style:none}
+@media (max-width:560px){.shots{grid-template-columns:1fr 1fr}}
 .shots img{border-radius:18px;border:5px solid #1d2435}
 .shots figcaption{color:var(--muted);font-size:.88rem;margin-top:10px;text-align:center}
 .shots figure{margin:0}
@@ -156,7 +145,7 @@ footer a{color:var(--muted)}
 <body id="top">
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="assets/logo.svg" alt="">Starden</a>
-  <div class="links"><a href="../">All apps</a><a href="#star">The star</a><a href="#features">Features</a><a class="go-pro" href="#plans">Pro</a><a href="#help">Questions</a></div>
+  <div class="links"><a href="../">All apps</a><a href="#features">Features</a><a class="go-pro" href="#plans">Pro</a><a href="#help">Questions</a></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -175,20 +164,6 @@ footer a{color:var(--muted)}
     <img class="front" src="assets/password.webp" alt="Starden password screen: the star covers its eyes while you type on the app's own keyboard" width="360" height="765">
   </div>
 </div></header>
-
-<section class="star" id="star"><div class="wrap">
-  <div>
-    <div class="head"><p class="eyebrow">The star</p><h2>It never peeks.</h2><p>As soon as you start typing a password, the star covers its eyes. It only knows whether the field is empty, never which keys you press, how long the password is or which one it was.</p></div>
-    <ul class="moods">
-      <li><img src="assets/star-calm.webp" alt="" width="150" height="150"><b>Hello</b>Waiting for you</li>
-      <li><img src="assets/star-eyes.webp" alt="" width="150" height="150"><b>Typing</b>Eyes covered</li>
-      <li><img src="assets/star-worried.webp" alt="" width="150" height="150"><b>Wrong</b>Getting worried</li>
-      <li><img src="assets/star-angry.webp" alt="" width="150" height="150"><b>Third try</b>Not amused</li>
-    </ul>
-    <p class="note">Get a password wrong and the field throws the dots out. After the third wrong try the star punches the screen, it cracks, heals, and everyone calms down again.</p>
-  </div>
-  <video src="assets/wrong-password.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline width="480" height="1020" aria-label="The star reacting to wrong passwords: worried, angry, then it punches the screen, which cracks and heals"></video>
-</div></section>
 
 <section id="features"><div class="wrap">
   <div class="head"><p class="eyebrow">What it does</p><h2>Simple to use, serious inside.</h2></div>
@@ -211,7 +186,6 @@ footer a{color:var(--muted)}
     <li><figure><img src="assets/create.webp" alt="Create a vault: name, protection level and where the vault is kept" width="400" height="850" loading="lazy"><figcaption>Create a vault</figcaption></figure></li>
     <li><figure><img src="assets/settings.webp" alt="Settings: change passwords, hidden vault, quick lock and auto-lock" width="400" height="850" loading="lazy"><figcaption>Settings</figcaption></figure></li>
     <li><figure><img src="assets/pro.webp" alt="Pro: pay once, keep it, no subscription" width="400" height="850" loading="lazy"><figcaption>Pro, paid once</figcaption></figure></li>
-    <li><figure><img src="assets/crack.webp" alt="The star punches the screen after the third wrong password and the screen cracks" width="360" height="765" loading="lazy"><figcaption>Third wrong password</figcaption></figure></li>
   </ul>
 </div></section>
 
