@@ -11,88 +11,92 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e9775f">
+<meta name="theme-color" content="#120c07">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050607'/%3E%3Ccircle cx='22' cy='24' r='10' fill='%23e53935'/%3E%3Ccircle cx='38' cy='22' r='10' fill='%23f5c518'/%3E%3Ccircle cx='26' cy='40' r='10' fill='%232fbf5a'/%3E%3Ccircle cx='43' cy='38' r='10' fill='%232f6fe0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;color:#f6f1ff;font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;background:rgb(42,22,64);transition:background .4s;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#120c07;color:#f4efe6;font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%;display:block}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .logo{display:inline-flex;align-items:center}
-.logo i{width:var(--s,15px);height:var(--s,15px);border-radius:50%;margin-left:calc(var(--s,15px) * -.28);box-shadow:inset -2px -3px 4px rgba(0,0,0,.35),inset 2px 2px 3px rgba(255,255,255,.35)}
+.logo i{width:15px;height:15px;border-radius:50%;margin-left:-4px;box-shadow:inset -2px -3px 4px rgba(0,0,0,.35),inset 2px 2px 3px rgba(255,255,255,.35)}
 .logo i:first-child{margin-left:0}
 .logo i:nth-child(1){background:#e53935}.logo i:nth-child(2){background:#f5c518}.logo i:nth-child(3){background:#2fbf5a}.logo i:nth-child(4){background:#2f6fe0}.logo i:nth-child(5){background:#111}
-nav{position:absolute;top:0;left:0;right:0;z-index:5}
 nav .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;text-decoration:none}
-nav .links{margin-left:auto;display:flex;gap:18px;font-size:.92rem;font-weight:500}
-nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+nav .links{margin-left:auto;display:flex;gap:18px;font-size:.92rem;font-weight:500;color:#cbb89a}
+nav .links a{text-decoration:none}nav .links a:hover{color:#fff}
 @media(max-width:640px){nav .links a.opt{display:none}}
-.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:90px 20px 40px;background:linear-gradient(180deg,#ff9a56 0%,#e9775f 30%,#c9477a 62%,rgb(42,22,64) 100%)}
-.hero small{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;opacity:.92}
-.hero h1{font-weight:800;font-size:clamp(2.6rem,9vw,5.8rem);line-height:.96;letter-spacing:-.045em;margin:14px 0 16px}
-.hero p{max-width:34em;margin:0 auto;font-size:clamp(1rem,2.4vw,1.15rem);opacity:.94}
-.badge{display:inline-block;margin-top:20px;background:rgba(0,0,0,.22);border-radius:99px;padding:5px 14px;font-size:.8rem;font-weight:600}
-.down{display:inline-block;margin-top:26px;font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
-.story{display:grid;grid-template-columns:250px 1fr;gap:44px;padding-bottom:30px}
-.clock{position:sticky;top:30px;height:max-content;padding-top:46px}
-.clock .t{font:700 clamp(2.2rem,4vw,3rem)/1 "JetBrains Mono",monospace;letter-spacing:-.04em;white-space:nowrap}
-.clock .l{opacity:.72;margin-top:8px;font-size:.92rem}
-.clock .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
-.clock .bar i{display:block;height:100%;width:10%;background:#ffd166;transition:width .4s}
-.ev{min-height:64vh;display:flex;flex-direction:column;justify-content:center;padding:34px 0 34px 30px;border-left:2px dashed rgba(255,255,255,.18);position:relative}
-.ev::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 6px rgba(255,209,102,.2)}
-.ev .time{font:700 .95rem "JetBrains Mono",monospace;color:#ffd166}
-.ev h2{font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.12;letter-spacing:-.02em;margin:6px 0 8px}
-.ev p{margin:0;opacity:.84;max-width:36em}
-.ev figure{margin:18px 0 0}
-.ev img{width:100%;height:auto;border-radius:14px;box-shadow:0 30px 60px -25px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.12)}
-.ev figcaption{font-size:.8rem;opacity:.6;margin-top:8px}
-.ev.small{min-height:40vh}
-h3.sec{font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 8px}
-.eyebrow{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:#ffd166;margin:0}
+.intro{max-width:min(100%,105vh);margin-left:auto!important;margin-right:auto!important;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:6px 0 18px}
+.intro h1{font:800 clamp(2.2rem,5vw,3.4rem)/1 "Playfair Display",serif;margin:0}
+.intro p{margin:6px 0 0;color:#cbb89a;max-width:34em}
+.tag{border:1px solid rgba(240,184,74,.5);color:#f0b84a;border-radius:99px;padding:4px 12px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.table{position:relative;aspect-ratio:2/1;max-width:min(100%,105vh);margin:0 auto;border-radius:34px;padding:34px;background:linear-gradient(135deg,#6b3f1d,#3b210e 60%,#5a3418);box-shadow:0 50px 90px -30px #000,inset 0 2px 0 rgba(255,255,255,.15)}
+.felt{position:relative;width:100%;height:100%;border-radius:10px;background:radial-gradient(ellipse at 50% 45%,#1b8a4c,#0f6236 60%,#0a4727);box-shadow:inset 0 0 0 10px #0d5a31,inset 0 0 60px rgba(0,0,0,.45)}
+.pocket{position:absolute;width:46px;height:46px;border-radius:50%;background:#050403;box-shadow:inset 0 4px 8px rgba(255,255,255,.08);transform:translate(-50%,-50%)}
+.baulk{position:absolute;left:22%;top:0;bottom:0;border-left:2px solid rgba(255,255,255,.35)}
+.d{position:absolute;left:9%;top:33%;width:26%;height:34%;border:2px solid rgba(255,255,255,.35);border-right:0;border-radius:200px 0 0 200px;clip-path:inset(0 50% 0 0)}
+.hint{position:absolute;left:27%;top:50%;transform:translateY(-50%);max-width:26%;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.hint b{display:block;font:800 clamp(1.4rem,2.6vw,2.1rem)/1.1 "Playfair Display",serif;margin-bottom:8px}
+.hint span{font-size:.92rem;color:#d8eadf}
+.ball{position:absolute;width:5.2%;aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;transform:translate(-50%,-50%);z-index:2;transition:transform .2s;
+ box-shadow:inset -6px -8px 12px rgba(0,0,0,.45),inset 5px 5px 8px rgba(255,255,255,.45),0 8px 14px rgba(0,0,0,.45)}
+.ball:hover{transform:translate(-50%,-50%) scale(1.08)}
+.ball span{position:absolute;left:50%;top:115%;transform:translateX(-50%);white-space:nowrap;font:600 .78rem "Inter",sans-serif;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:99px}
+.ball.on{outline:3px solid #fff;outline-offset:4px}
+.panel{max-width:min(100%,105vh);margin:24px auto 0;display:grid;grid-template-columns:1fr 1.5fr;gap:26px;align-items:center;background:#1c140d;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px;scroll-margin-top:20px}
+.panel.noimg{grid-template-columns:1fr}
+.panel h2{font:800 1.9rem/1.1 "Playfair Display",serif;margin:6px 0 10px}.panel .k{color:#f0b84a;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.panel ul{margin:0;padding-left:18px;color:#cbb89a}.panel li{margin:4px 0}
+.panel img{width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.1)}
+.panel .cap{font-size:.78rem;color:#8a7a62;margin-top:6px}
+h3.sec{font:800 clamp(1.7rem,4vw,2.4rem)/1.15 "Playfair Display",serif;margin:0 0 8px}
+.eyebrow{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;color:#f0b84a;margin:0}
 .block{padding:60px 0}
-.lead{opacity:.8;margin:0 0 24px;max-width:40em}
+.lead{color:#cbb89a;margin:0 0 24px;max-width:40em}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px}
+.card{background:#1c140d;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px}
 .card h4{margin:0 0 6px;font-size:1.02rem}
-.card ul{margin:0;padding-left:18px;opacity:.8;font-size:.93rem}.card li{margin:2px 0}
+.card ul{margin:0;padding-left:18px;color:#cbb89a;font-size:.93rem}.card li{margin:2px 0}
+.card p{margin:0;color:#cbb89a;font-size:.93rem}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:580px){.grid{grid-template-columns:1fr}}
 .status{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:860px){.status{grid-template-columns:1fr}}
 .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:8px}
-.pill.y{background:rgba(255,209,102,.18);color:#ffd166}.pill.b{background:rgba(140,180,255,.18);color:#a9c6ff}.pill.g{background:rgba(120,230,170,.16);color:#8ef0b8}
-.card p{margin:0;opacity:.8;font-size:.93rem}
-.note{opacity:.6;font-size:.85rem;margin:14px 0 0}
-.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.12);padding:0;border-radius:16px;overflow:hidden;background:#000;cursor:pointer}
+.pill.y{background:rgba(240,184,74,.16);color:#f0b84a}.pill.b{background:rgba(140,180,255,.16);color:#a9c6ff}.pill.g{background:rgba(120,230,170,.14);color:#8ef0b8}
+.note{color:#8a7a62;font-size:.85rem;margin:14px 0 0}
+.video{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.1);padding:0;border-radius:16px;overflow:hidden;background:#000;cursor:pointer}
 .video img{width:100%;height:100%;object-fit:cover;opacity:.5}
-.video .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#ffd166;display:grid;place-items:center}
-.video .pb svg{width:30px;height:30px;fill:#2a1640;margin-left:5px}
+.video .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0 8%,#c62828 45%);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.video .pb svg{width:30px;height:30px;fill:#fff;margin-left:5px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .contact{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:start}
 @media(max-width:860px){.contact{grid-template-columns:1fr}}
-.contact ul{padding-left:18px;opacity:.85;margin:14px 0 0}.contact li{margin:6px 0}
-form.pf{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.contact ul{padding-left:18px;color:#cbb89a;margin:14px 0 0}.contact li{margin:6px 0}.contact li b{color:#f4efe6}
+form.pf{background:#1c140d;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 form.pf .full{grid-column:1/-1}
 @media(max-width:560px){form.pf{grid-template-columns:1fr}}
 form.pf label{display:block;font-size:.85rem;font-weight:600;margin-bottom:5px}
-form.pf label small{opacity:.6;font-weight:400}
-form.pf input,form.pf textarea,form.pf select{width:100%;font:inherit;font-size:16px;color:#fff;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:10px 12px}
+form.pf label small{color:#9a8a72;font-weight:400}
+form.pf input,form.pf textarea,form.pf select{width:100%;font:inherit;font-size:16px;color:#fff;background:#0f0a06;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 12px}
 form.pf select option{color:#111}
 form.pf textarea{min-height:90px;resize:vertical}
-form.pf input:focus,form.pf textarea:focus,form.pf select:focus{outline:2px solid rgba(255,209,102,.6);border-color:transparent}
-form.pf button{font:700 1rem "Inter",sans-serif;background:#ffd166;color:#2a1640;border:0;border-radius:12px;padding:14px;cursor:pointer;width:100%}
+form.pf input:focus,form.pf textarea:focus,form.pf select:focus{outline:2px solid rgba(240,184,74,.6);border-color:transparent}
+form.pf button{font:700 1rem "Inter",sans-serif;background:#1f9d55;color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer;width:100%}
 form.pf .err{color:#ffb4a8;font-size:.88rem;margin:0}form.pf .err:empty{display:none}
-form.pf .fine{opacity:.6;font-size:.8rem;margin:0}
-footer{text-align:center;opacity:.55;font-size:.85rem;padding:26px 20px}
+form.pf .fine{color:#8a7a62;font-size:.8rem;margin:0}
+footer{text-align:center;color:#7d6c55;font-size:.85rem;padding:26px 20px}
 @media(max-width:760px){
- .story{grid-template-columns:1fr;gap:0}
- .clock{top:0;z-index:4;padding:12px 20px;margin:0 -20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;box-shadow:0 10px 20px -12px rgba(0,0,0,.6)}
- .clock .t{font-size:2.1rem}.clock .bar{flex-basis:100%;margin-top:4px}
- .ev,.ev.small{min-height:auto;padding:38px 0 38px 22px}
+ .table,.panel,.intro{max-width:none}
+ .table{aspect-ratio:1/1.75;padding:20px;border-radius:26px}
+ .baulk{left:0;right:0;top:auto;bottom:22%;border-left:0;border-top:2px solid rgba(255,255,255,.35)}
+ .d,.hint{display:none}
+ .ball{width:13%}.ball span{font-size:.7rem}
+ .pocket{width:34px;height:34px}
+ .panel{grid-template-columns:1fr;padding:18px}
 }
 </style>
 </head>
@@ -102,31 +106,14 @@ footer{text-align:center;opacity:.55;font-size:.85rem;padding:26px 20px}
   <div class="links"><a href="../">All apps</a><a class="opt" href="#features">Features</a><a class="opt" href="#status">Status</a><a class="opt" href="#partner" data-pick="dealer">Become a partner</a><a href="#contact" data-pick="owner">Contact</a></div>
 </div></nav>
 
-<header class="hero" id="top"><div>
-  <small>Frame Pro · snooker club software for Windows</small>
-  <h1>One night<br>at your club.</h1>
-  <p>Follow an evening from opening to closing, and see what Frame Pro does at every hour: tables, bills, udhaar, canteen, staff and the cash count.</p>
-  <div class="badge">In testing · Windows · version 1.4.1</div><br>
-  <a class="down" href="#night">Scroll to start the night ↓</a>
-</div></header>
-
-<div class="wrap story" id="night">
-  <aside class="clock" aria-hidden="true"><div class="t" id="clk">4:00 PM</div><div class="l" id="clk-l">Doors open</div><div class="bar"><i id="clk-bar"></i></div></aside>
-  <div>
-    <section class="ev" data-t="4:00 PM" data-l="Doors open"><div class="time">4:00 PM</div><h2>Ali logs in and starts his shift.</h2><p>Every counter and canteen person has their own login, and the shift starts with the cash in the drawer. Everything Ali does is saved under his name.</p></section>
-    <section class="ev" data-t="7:30 PM" data-l="Peak time"><div class="time">7:30 PM</div><h2>Tables filling up. Peak rates on.</h2><p>Per game or per minute, with a live timer and bill on every table. Snooker, pool or billiards, 1v1 or 2v2. Nothing written on paper.</p>
-      <figure><img src="img/board.webp" width="1600" height="840" loading="lazy" alt="Frame Pro table board with two running tables, live timers and bills"><figcaption>The table board. Demo club and made-up names.</figcaption></figure></section>
-    <section class="ev" data-t="9:10 PM" data-l="Frame over"><div class="time">9:10 PM</div><h2>Hamza loses. Hamza pays.</h2><p>At game over, tap who lost. Collect the cash now, or it goes on his udhaar khata for later. Split the bill or give a discount with the manager PIN.</p>
-      <figure><img src="img/game-over.webp" width="1600" height="840" loading="lazy" alt="Game over window: choose who lost, collect cash now"></figure></section>
-    <section class="ev" data-t="10:20 PM" data-l="Canteen rush"><div class="time">10:20 PM</div><h2>Two cold drinks for Table 1.</h2><p>Canteen sales are a few taps: paid cash, paid online (JazzCash, EasyPaisa, bank) or on the customer's tab. Stock counts itself and warns when it runs low.</p>
-      <figure><img src="img/canteen.webp" width="1600" height="840" loading="lazy" alt="Canteen sale window with items and paid cash, online or on tab"></figure></section>
-    <section class="ev small" data-t="11:15 PM" data-l="Power cut"><div class="time">11:15 PM</div><h2>Lights go out. Every table pauses.</h2><p>One tap on "Pause all" stops every timer, and "Resume all" starts them again. No one pays for time in the dark.</p></section>
-    <section class="ev" data-t="1:00 AM" data-l="Closing"><div class="time">1:00 AM</div><h2>Cash counted. The owner already knows.</h2><p>Ali counts the drawer at the end of his shift. Differences show up as cash alerts, and the owner sees the whole day on the dashboard, or as a summary on WhatsApp.</p>
-      <figure><img src="img/dashboard.webp" width="1600" height="840" loading="lazy" alt="Owner dashboard with today's sales, cash, online payments and udhaar"></figure></section>
-    <section class="ev" data-t="Next day" data-l="Office"><div class="time">NEXT DAY</div><h2>The owner checks the month.</h2><p>Salaries, advances, expenses and net profit for any dates, day by day. Export to Excel or print.</p>
-      <figure><img src="img/reports.webp" width="1600" height="840" loading="lazy" alt="Office reports: sales, expenses, salaries and net profit"></figure></section>
-  </div>
-</div>
+<header class="wrap" id="top">
+  <div class="intro"><div><h1>Frame Pro</h1><p>Snooker club software for Windows: tables, bills, udhaar, canteen, staff and reports. Tap a ball to see what it does.</p></div><span class="tag">In testing · Version 1.4.1 · Windows</span></div>
+  <div class="table"><div class="felt" id="felt">
+    <div class="baulk"></div><div class="d"></div>
+    <div class="hint"><b>Every ball is a feature.</b><span>Tap one to see it in the app ↓</span></div>
+  </div></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</header>
 
 <section class="block" id="features"><div class="wrap">
   <p class="eyebrow">Everything in Frame Pro</p><h3 class="sec">The whole club in one app</h3><p class="lead">All of this is in version 1.4.1, which is in testing now.</p>
@@ -161,7 +148,7 @@ footer{text-align:center;opacity:.55;font-size:.85rem;padding:26px 20px}
 <section class="block" id="contact" style="padding-top:0"><div class="wrap contact">
   <div>
     <p class="eyebrow">Get in touch</p>
-    <h3 class="sec">Want nights like this at your club?</h3>
+    <h3 class="sec">Ready for the next frame?</h3>
     <p style="opacity:.82;margin:0">Frame Pro is in testing, starting with snooker clubs in Pakistan. Pick what you are contacting us about and we will get back to you.</p>
     <ul>
       <li><b>Club owners:</b> ask for a demo or a question about Frame Pro.</li>
@@ -190,12 +177,27 @@ footer{text-align:center;opacity:.55;font-size:.85rem;padding:26px 20px}
 
 <script>
 (function(){
-  var evs=[].slice.call(document.querySelectorAll('.ev')),clk=document.getElementById('clk'),lab=document.getElementById('clk-l'),bar=document.getElementById('clk-bar'),box=document.querySelector('.clock');
-  var cols=[[46,24,70],[36,20,64],[28,16,56],[20,13,46],[13,10,34],[9,8,24],[18,24,44]],last=-1,mq=matchMedia('(max-width:760px)');
-  function tick(){var i=0;evs.forEach(function(e,j){if(e.getBoundingClientRect().top<innerHeight*(mq.matches?.3:.4))i=j});
-    if(i===last)return;last=i;var e=evs[i];clk.textContent=e.dataset.t;lab.textContent=e.dataset.l;bar.style.width=((i+1)/evs.length*100)+'%';
-    var c='rgb('+cols[i]+')';document.body.style.background=c;box.style.background=mq.matches?c:''}
-  addEventListener('scroll',tick,{passive:true});mq.addEventListener&&mq.addEventListener('change',function(){last=-1;tick()});tick();
+  var B=[
+   {c:'#c62828',x:[84,50],y:[50,66],n:'Tables',img:'board',h:'Live table board',l:['A live timer and bill on every table','Per game or per minute, with peak rates','Snooker, pool or billiards, 1v1 or 2v2','Pause all tables at once in a power cut'],alt:'Frame Pro table board with running tables, timers and bills'},
+   {c:'#f5c518',x:[16,25],y:[33,84],n:'Loser pays',img:'game-over',h:'Game over, loser pays',l:['Tap who lost; it goes on their bill','Collect cash now or add it to their tab','Split the bill, or a discount with the manager PIN'],alt:'Game over window: choose who lost'},
+   {c:'#2e9e4f',x:[16,75],y:[67,84],n:'Canteen',img:'canteen',h:'Canteen sales',l:['Tap items and pick the customer','Paid cash, online (JazzCash, EasyPaisa, bank) or on tab','Stock for the items you choose, low stock warnings'],alt:'Canteen sale window'},
+   {c:'#7a4a24',x:[16,50],y:[50,84],n:'Udhaar',img:'board',h:'Customers and udhaar',l:['A khata for every customer','Open tabs always in view at the counter','Udhaar limits, memberships and prepaid cards'],alt:'Table board with the open udhaar tabs on the right'},
+   {c:'#1e5fd6',x:[62,50],y:[50,48],n:'Owner',img:'dashboard',h:'Owner dashboard',l:['Today and this month at a glance','Rush hours and earning by table','Day summary on WhatsApp'],alt:'Owner dashboard'},
+   {c:'#e88aa6',x:[75,50],y:[50,30],n:'Staff',img:'',h:'Staff and shifts',l:['Own login for every counter and canteen person','Cash count at the end of every shift','Cash alerts for the owner','Attendance, salaries, advances and bonuses']},
+   {c:'#151515',x:[93,50],y:[50,12],n:'Reports',img:'reports',h:'Reports and safe data',l:['Sales, expenses, salaries and net profit for any dates','Export to Excel (CSV) or print','Encrypted data, automatic backups, PCs in sync on the club network'],alt:'Office reports with net profit'}
+  ];
+  var felt=document.getElementById('felt'),panel=document.getElementById('panel'),mq=matchMedia('(max-width:760px)'),balls=[];
+  function show(i,scroll){var b=B[i];panel.className='panel'+(b.img?'':' noimg');
+    panel.innerHTML='<div><div class="k">'+b.n+'</div><h2>'+b.h+'</h2><ul>'+b.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'+(b.img?'<figure style="margin:0"><img src="img/'+b.img+'.webp" width="1600" height="840" alt="'+b.alt+'"><div class="cap">Real screen from Frame Pro 1.4, demo club and made-up names.</div></figure>':'');
+    balls.forEach(function(e,j){e.classList.toggle('on',i===j);e.setAttribute('aria-pressed',i===j)});
+    if(scroll)panel.scrollIntoView({behavior:'smooth',block:mq.matches?'start':'nearest'})}
+  B.forEach(function(b,i){var e=document.createElement('button');e.className='ball';e.type='button';e.setAttribute('aria-label',b.n);
+    e.style.background='radial-gradient(circle at 35% 30%,#fff8 0 8%,'+b.c+' 45%)';e.innerHTML='<span>'+b.n+'</span>';
+    e.addEventListener('click',function(){show(i,true)});felt.appendChild(e);balls.push(e)});
+  var pk=[[0,0],[50,0],[100,0],[0,100],[50,100],[100,100]].map(function(p){var d=document.createElement('div');d.className='pocket';felt.insertBefore(d,felt.firstChild);return {d:d,x:p[0],y:p[1]}});
+  function place(){var m=mq.matches?1:0;balls.forEach(function(e,i){e.style.left=B[i].x[m]+'%';e.style.top=B[i].y[m]+'%'});
+    pk.forEach(function(p){var x=m?p.y:p.x,y=m?p.x:p.y;p.d.style.left=x+'%';p.d.style.top=y+'%'})}
+  place();if(mq.addEventListener)mq.addEventListener('change',place);show(0,false);
 })();
 document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){
   this.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+this.dataset.yt+'?autoplay=1&rel=0" title="Frame Pro guide" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
