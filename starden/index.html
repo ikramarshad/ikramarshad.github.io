@@ -102,15 +102,39 @@ section{padding:72px 0}
 .shots figcaption{color:var(--muted);font-size:.88rem;margin-top:10px;text-align:center}
 .shots figure{margin:0}
 
-.plans{background:var(--night-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
-.table th,.table td{padding:12px 16px;border-bottom:1px solid var(--rule);text-align:left;font-size:.95rem}
-.table th{font-family:var(--serif);font-size:1.05rem}
-.table td:not(:first-child),.table th:not(:first-child){text-align:center;width:22%}
-.table tr:last-child td{border-bottom:0}
-.yes{color:var(--mint);font-weight:700}
-.dash{color:var(--muted)}
-.plans .note{margin-top:16px}
+.plans{position:relative;overflow:hidden;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:
+  radial-gradient(60% 50% at 85% 0,color-mix(in srgb,var(--cyan) 18%,transparent),transparent 70%),
+  radial-gradient(50% 50% at 0 100%,color-mix(in srgb,var(--mint) 14%,transparent),transparent 70%),var(--night-2)}
+.badge{display:inline-flex;align-items:center;gap:6px;font:700 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#06231b;background:linear-gradient(90deg,var(--mint),var(--cyan));padding:6px 10px;border-radius:99px}
+.badge svg{width:12px;height:12px;fill:currentColor}
+.plans .head h2{background:linear-gradient(90deg,#fff,var(--star) 40%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:56px}
+@media (max-width:860px){.pro-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.pro-grid{grid-template-columns:1fr}}
+.pf{position:relative;border-radius:18px;padding:24px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--mint) 70%,transparent),color-mix(in srgb,var(--cyan) 30%,transparent) 50%,var(--rule)) border-box;border:1.5px solid transparent;transition:transform .25s,box-shadow .25s}
+.pf:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px color-mix(in srgb,var(--cyan) 50%,transparent)}
+.pf .ic{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--mint),var(--cyan));display:grid;place-items:center;margin-bottom:16px;box-shadow:0 10px 24px -10px var(--cyan)}
+.pf .ic svg{width:24px;height:24px;stroke:#06231b;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf h3{font-size:1.3rem;margin-bottom:6px}
+.pf p{margin:0;color:var(--muted);font-size:.97rem}
+.cards{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:stretch}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:28px}
+.plan h3{font-size:1.6rem}
+.plan .price{color:var(--muted);margin:4px 0 18px;font-size:.95rem}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
+.plan li svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--mint);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.plan li.off{color:var(--muted)}
+.plan li.off svg{stroke:var(--muted)}
+.plan.pro{position:relative;background:linear-gradient(160deg,#14303a,var(--card) 55%) padding-box,linear-gradient(135deg,var(--mint),var(--cyan)) border-box;border:2px solid transparent;box-shadow:0 30px 70px -30px color-mix(in srgb,var(--cyan) 60%,transparent)}
+.plan.pro .badge{position:absolute;top:-13px;right:24px}
+.plan.pro li b{color:var(--ink)}
+.plan.pro li span{color:var(--muted)}
+.plan .sep{border-top:1px dashed var(--rule);margin:6px 0 2px;padding-top:10px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.plans .note{margin-top:22px;max-width:46em}
+.pro-tag{display:inline-block;font:700 .66rem/1 var(--sans);letter-spacing:.1em;color:#06231b;background:linear-gradient(90deg,var(--mint),var(--cyan));padding:4px 7px;border-radius:6px;vertical-align:middle;margin-left:6px}
+nav .links a.go-pro{color:var(--mint);font-weight:600}
 
 .honest{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media (max-width:760px){.honest{grid-template-columns:1fr}}
@@ -132,7 +156,7 @@ footer a{color:var(--muted)}
 <body id="top">
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="assets/logo.svg" alt="">Starden</a>
-  <div class="links"><a href="../">All apps</a><a href="#star">The star</a><a href="#features">Features</a><a href="#plans">Free &amp; Pro</a><a href="#help">Questions</a></div>
+  <div class="links"><a href="../">All apps</a><a href="#star">The star</a><a href="#features">Features</a><a class="go-pro" href="#plans">Pro</a><a href="#help">Questions</a></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -142,7 +166,7 @@ footer a{color:var(--muted)}
     <p class="lead">Starden keeps photos, videos and documents inside a single encrypted vault file. Open it with one, two or three passwords, typed on its own keyboard while a little star covers its eyes.</p>
     <div class="cta">
       <a class="btn" aria-disabled="true">Google Play<small>Not released yet</small></a>
-      <a class="btn ghost" href="#star">Meet the star<small>See it react</small></a>
+      <a class="btn ghost" href="#plans">See Starden Pro<small>Pay once, no subscription</small></a>
     </div>
     <p class="note">Starden is still being built and tested. Android comes first; a Windows version that opens the same vault files is planned.</p>
   </div>
@@ -177,7 +201,7 @@ footer a{color:var(--muted)}
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div><h3>Copy or move in</h3><p>Move deletes your originals only after the vault has stored and checked its copy. Anything that can't be removed safely is left and reported.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 11a4 4 0 0 1 8 0v2a6 6 0 0 1-1 3.5M12 11v3a8 8 0 0 1-2 5M5.5 9a7 7 0 0 1 13 0"/></svg></div><h3>Quick lock</h3><p>Leaving the app covers the vault at once. Fingerprint or a pattern opens it again until the auto-lock time runs out.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></div><h3>You choose where it lives</h3><p>Inside the app, where other apps can't see it, or as a normal file in your phone's storage that you can copy to a computer.</p></div>
-    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div><h3>Hidden vault</h3><p>A second, separate space inside the same file, with its own passwords. Starden never shows whether one exists. (Pro)</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div><h3>Hidden vault</h3><p>A second, separate space inside the same file, with its own passwords. Starden never shows whether one exists.<span class="pro-tag">PRO</span></p></div>
   </div>
 </div></section>
 
@@ -192,19 +216,38 @@ footer a{color:var(--muted)}
 </div></section>
 
 <section class="plans" id="plans"><div class="wrap">
-  <div class="head"><p class="eyebrow">Free &amp; Pro</p><h2>Pay once, keep it. No subscription.</h2><p>The free version keeps every security feature. Pro removes the size limit and adds extras.</p></div>
-  <table class="table">
-    <thead><tr><th></th><th>Free</th><th>Pro</th></tr></thead>
-    <tbody>
-      <tr><td>Size of each vault</td><td>500 MB</td><td>No limit</td></tr>
-      <tr><td>1, 2 or 3 passwords, own keyboard</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-      <tr><td>Quick lock with fingerprint or pattern</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-      <tr><td>Photo, video, sound, PDF and text viewers</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-      <tr><td>Auto-lock time</td><td>5 minutes</td><td>1 to 30 minutes</td></tr>
-      <tr><td>Hidden vault, automatic backup, search, themes</td><td class="dash">–</td><td class="yes">✓</td></tr>
-    </tbody>
-  </table>
-  <p class="note">The size limit is only checked when adding files. Whatever is in a vault can always be opened and taken out, with or without Pro. The price will be shown in the Play Store at release.</p>
+  <div class="head"><span class="badge"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Starden Pro</span><h2 style="margin-top:14px">More room, more privacy. Pay once, keep it.</h2><p>No subscription. One payment unlocks everything below, on top of the free version that already keeps every security feature.</p></div>
+  <div class="pro-grid">
+    <div class="pf"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 12c-2.8 0-4-1.6-4-3s1.2-3 4-3c4 0 6 12 10 12 2.8 0 4-1.6 4-3s-1.2-3-4-3c-4 0-6 0-10 0"/></svg></div><h3>No size limit</h3><p>Put your whole gallery in. The free version holds 500 MB in each vault; Pro has no limit at all.</p></div>
+    <div class="pf"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></svg></div><h3>Hidden vault</h3><p>A second, separate space inside the same file, with its own passwords. Open it with those passwords and you see the hidden files; open it with the normal ones and you see only the normal vault. Starden never shows whether a hidden vault exists.</p></div>
+    <div class="pf"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div><h3>Automatic backup</h3><p>Starden keeps encrypted copies of your vaults in a folder you choose, so there is always a spare copy. Pick a folder you also copy off the phone, and a lost phone doesn&rsquo;t take your photos with it.</p></div>
+    <div class="pf"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><h3>Search</h3><p>Find any file by its name anywhere in the vault, even in big vaults with many folders.</p></div>
+    <div class="pf"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="#06231b"/></svg></div><h3>Themes</h3><p>Besides the standard Midnight look: Pure black for OLED screens, warm Ember, and bright Daylight.</p></div>
+    <div class="pf"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><h3>Your own auto-lock time</h3><p>Choose how long the vault stays open after you leave: anything from 1 to 30 minutes. Free locks after 5.</p></div>
+  </div>
+  <div class="cards">
+    <div class="plan"><h3>Free</h3><p class="price">Every security feature, nothing to pay</p><ul>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>1, 2 or 3 passwords on the app's own keyboard</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Double encryption, no internet permission</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Quick lock with fingerprint or pattern</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Photo, video, sound, PDF and text viewers</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Copy or move files in, take them out</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>500 MB in each vault</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Auto-lock after 5 minutes</li>
+      <li class="off"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>Hidden vault, automatic backup, search, themes</li>
+    </ul></div>
+    <div class="plan pro"><span class="badge"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Pay once</span><h3>Pro</h3><p class="price">Everything in Free, plus</p><ul>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>No size limit</b> <span>· as much as your phone holds</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Hidden vault</b> <span>· a second space with its own passwords</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Automatic backup</b> <span>· encrypted copies in a folder you choose</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Search</b> <span>· find any file by name</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Themes</b> <span>· Pure black, Ember and Daylight</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Auto-lock from 1 to 30 minutes</b> <span>· your choice</span></div></li>
+      <li class="sep">No subscription</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Keep it forever</b> <span>· one payment through Google Play, no Starden account</span></div></li>
+    </ul></div>
+  </div>
+  <p class="note">Starden isn't released yet, so the price will be shown in the Play Store at release. The size limit is only checked when adding files: whatever is in a vault can always be opened and taken out, with or without Pro.</p>
 </div></section>
 
 <section id="honest"><div class="wrap">
