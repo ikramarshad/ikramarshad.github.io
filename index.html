@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Apps by Ikram Arshad</title>
-<meta name="description" content="Small, private, useful apps by Ikram Arshad (Schatz): Apna Khata, a daily money book, Nearby Nest, Wi-Fi file sharing between Android and Windows, and Frame Pro, snooker club management.">
+<meta name="description" content="Small, private, useful apps by Ikram Arshad (Schatz): Apna Khata, a daily money book, Nearby Nest, Wi-Fi file sharing between Android and Windows, Frame Pro, snooker club management, and Starden, an encrypted photo and file vault (in development).">
 <meta property="og:title" content="Apps by Ikram Arshad">
-<meta property="og:description" content="Apna Khata, Nearby Nest and Frame Pro: small, useful apps by Ikram Arshad.">
+<meta property="og:description" content="Apna Khata, Nearby Nest, Frame Pro and Starden: small, useful apps by Ikram Arshad.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ikramarshad.github.io/img/og-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -72,6 +72,13 @@ header p{color:var(--muted);font-size:1.15rem;max-width:34em;margin:18px 0 0}
 .ballicon{width:56px;height:56px;border-radius:14px;flex:none;background:#0b3b24;display:grid;place-items:center}
 .ballicon::after{content:"";width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a 0 12%,#c8102e 40%,#7a0a1b 100%)}
 @media (prefers-color-scheme:dark){.app.frame{--c:#6cd3a0}}
+.app.vault{--c:#0e7c86;--tint:#0b0f1f;grid-column:1/-1}
+.vault .art{background:radial-gradient(1.5px 1.5px at 10% 25%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 30% 75%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 15%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 85% 80%,#fff6 50%,transparent 51%),radial-gradient(80% 120% at 70% 0,#1a2a4a,#0b0f1f 70%);display:flex;gap:14px;align-items:flex-start;justify-content:center;padding:26px 24px 0}
+.vault .art img{position:static;width:150px;border-radius:16px 16px 0 0;border:5px solid #1d2435;border-bottom:0;box-shadow:0 18px 36px -16px #000}
+.vault .art .face{width:96px;border:0;border-radius:20px;align-self:center;box-shadow:none}
+@media (max-width:760px){.vault .art img:nth-child(n+3){display:none}}
+.title .vicon{border-radius:14px}
+@media (prefers-color-scheme:dark){.app.vault{--c:#7dd3fc}}
 
 footer{border-top:1px solid var(--rule);padding:28px 0 40px;font-size:.92rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
@@ -123,6 +130,20 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
       <p>Runs a snooker club: live table board with timers, loser pays, customer udhaar, canteen, staff shifts, salaries and owner reports. Works without internet at the club.</p>
       <ul class="tags"><li>In testing</li><li>Windows</li><li>Version 1.4.1</li></ul>
       <span class="go">See Frame Pro</span>
+    </div>
+  </a>
+  <a class="app vault" href="starden/">
+    <div class="art" aria-hidden="true">
+      <img src="starden/assets/home.webp" alt="" loading="lazy">
+      <img class="face" src="starden/assets/star-eyes.webp" alt="" loading="lazy">
+      <img src="starden/assets/password.webp" alt="" loading="lazy">
+      <img src="starden/assets/create.webp" alt="" loading="lazy">
+    </div>
+    <div class="body">
+      <div class="title"><img class="vicon" src="starden/assets/logo.svg" alt=""><div><h2>Starden</h2><small>Encrypted photo &amp; file vault · Android</small></div></div>
+      <p>Keeps photos, videos and files locked in one encrypted file. One, two or three passwords, typed on its own keyboard while a little star covers its eyes. No internet permission.</p>
+      <ul class="tags"><li>In development</li><li>Android first</li><li>Windows planned</li></ul>
+      <span class="go">See Starden</span>
     </div>
   </a>
 </main>
