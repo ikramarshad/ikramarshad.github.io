@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Starden: photos, videos and files in one encrypted vault</title>
-<meta name="description" content="Starden keeps your photos, videos and files locked in one encrypted file, with up to three passwords and its own password keyboard. In development for Android.">
+<meta name="description" content="Starden keeps your photos, videos and files locked in one encrypted file, with up to three passwords and its own password keyboard. Coming soon for Android and Windows.">
 <meta property="og:title" content="Starden: photos, videos and files in one encrypted vault">
-<meta property="og:description" content="Photos, videos and files in one encrypted file. Up to three passwords, its own keyboard, no internet permission. In development.">
+<meta property="og:description" content="Photos, videos and files in one encrypted file. Up to three passwords, its own keyboard, no internet permission. Coming soon for Android and Windows.">
 <meta property="og:image" content="https://ikramarshad.github.io/starden/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -59,6 +59,13 @@ nav .links a:hover{color:var(--ink)}
 .btn small{font-weight:400;font-size:.8rem;opacity:.85}
 .btn.ghost{border:1.5px solid var(--rule);color:var(--ink);background:var(--card)}
 .btn[aria-disabled="true"]{cursor:default;background:color-mix(in srgb,var(--mint) 12%,var(--card));color:var(--mint);border:1.5px dashed color-mix(in srgb,var(--mint) 45%,transparent)}
+.status{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px;max-width:34em}
+.status li{display:flex;gap:12px;align-items:baseline;font-size:.93rem;color:var(--muted)}
+.status b{flex:none;width:76px;color:var(--ink);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.status li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 20%,transparent);align-self:center}
+.gallery{list-style:none;margin:0;padding:0 0 14px;display:grid;grid-auto-flow:column;grid-auto-columns:230px;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gallery li{scroll-snap-align:start}
+.gallery img{border-radius:18px;border:1px solid var(--rule)}
 .note{font-size:.88rem;color:var(--muted);margin-top:14px;max-width:34em}
 .phones{position:relative;height:500px}
 .phones img,.phones video{position:absolute;border-radius:22px;border:6px solid #1d2435;box-shadow:0 30px 60px -20px #000}
@@ -84,12 +91,6 @@ section{padding:72px 0}
 .f .ic svg{width:22px;height:22px;stroke:var(--mint);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .f h3{font-size:1.2rem;margin-bottom:6px}
 .f p{margin:0;color:var(--muted);font-size:.96rem}
-
-.shots{display:grid;grid-template-columns:repeat(3,1fr);max-width:820px;gap:18px;margin:0;padding:0;list-style:none}
-@media (max-width:560px){.shots{grid-template-columns:1fr 1fr}}
-.shots img{border-radius:18px;border:5px solid #1d2435}
-.shots figcaption{color:var(--muted);font-size:.88rem;margin-top:10px;text-align:center}
-.shots figure{margin:0}
 
 .plans{position:relative;overflow:hidden;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:
   radial-gradient(60% 50% at 85% 0,color-mix(in srgb,var(--cyan) 18%,transparent),transparent 70%),
@@ -150,42 +151,55 @@ footer a{color:var(--muted)}
 
 <header class="hero"><div class="wrap">
   <div>
-    <p class="eyebrow">Encrypted vault · Android · In development</p>
+    <p class="eyebrow">Encrypted vault · Android &amp; Windows · Coming soon</p>
     <h1>Your private photos and files, in one locked file.</h1>
-    <p class="lead">Starden keeps photos, videos and documents inside a single encrypted vault file. Open it with one, two or three passwords, typed on its own keyboard while a little star covers its eyes.</p>
+    <p class="lead">Starden keeps photos, videos and documents inside a single encrypted vault file. Open it with one, two or three passwords, typed on its own keyboard. Works fully offline: no ads, no account, no tracking.</p>
     <div class="cta">
-      <a class="btn" aria-disabled="true">Google Play<small>Not released yet</small></a>
-      <a class="btn ghost" href="#plans">See Starden Pro<small>Pay once, no subscription</small></a>
-    </div>
-    <p class="note">Starden is still being built and tested. Android comes first; a Windows version that opens the same vault files is planned.</p>
+      <a class="btn" aria-disabled="true">Google Play<small>In closed testing</small></a>
+      <a class="btn" aria-disabled="true">Microsoft Store<small>In review</small></a>
+          </div>
+    <ul class="status">
+      <li><b>Android</b> Version 1.2 is with Google for review. Testers already use 1.1.</li>
+      <li><b>Windows</b> Version 1.0.1 is in Microsoft Store certification.</li>
+      <li><b>Linux</b> A free version is ready and will follow.</li>
+    </ul>
+    <p class="note">Not public in any store yet. Vault files are the same everywhere, so a vault made on the phone opens on the PC. <a href="#plans">See Starden Pro</a>, pay once, no subscription.</p>
   </div>
   <div class="phones">
-    <img class="back" src="assets/home.webp" alt="Starden home screen with the shield logo and a vault called My vault" width="360" height="765">
-    <img class="front" src="assets/password.webp" alt="Starden password screen: the star covers its eyes while you type on the app's own keyboard" width="360" height="765">
+    <img class="back" src="assets/screen-1.webp" alt="An open Starden vault with folders, documents and photos" width="376" height="769">
+    <img class="front" src="assets/screen-3.webp" alt="Starden password screen: three password fields and the app's own keyboard" width="376" height="769">
   </div>
 </div></header>
 
 <section id="features"><div class="wrap">
   <div class="head"><p class="eyebrow">What it does</p><h2>Simple to use, serious inside.</h2></div>
   <div class="grid">
-    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>One, two or three passwords</h3><p>Basic, Strong or Maximum. With more than one, they are asked one after another, and you can change them later.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>One, two or three passwords</h3><p>Basic, Strong or Maximum. All of them go on one screen and are checked together, so nobody learns which one was wrong.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></div><h3>Its own keyboard</h3><p>Passwords are typed on Starden's keyboard, so your phone's keyboard app never sees them. A shuffled layout is one tap away in Settings.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Double encryption</h3><p>Every block of the vault is sealed twice, with AES-256-GCM inside ChaCha20-Poly1305. Passwords are stretched with Argon2id.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M3 3l18 18"/></svg></div><h3>No internet permission</h3><p>The app is built without permission to use the internet, and the build stops if that ever changes. Your files stay on your phone.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15" cy="9" r="1.5"/></svg></div><h3>View inside the vault</h3><p>Photos, videos, music, PDFs and text open right in the app, without being written out of the vault first.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div><h3>Copy or move in</h3><p>Move deletes your originals only after the vault has stored and checked its copy. Anything that can't be removed safely is left and reported.</p></div>
-    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 11a4 4 0 0 1 8 0v2a6 6 0 0 1-1 3.5M12 11v3a8 8 0 0 1-2 5M5.5 9a7 7 0 0 1 13 0"/></svg></div><h3>Quick lock</h3><p>Leaving the app covers the vault at once. Fingerprint or a pattern opens it again until the auto-lock time runs out.</p></div>
-    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></div><h3>You choose where it lives</h3><p>Inside the app, where other apps can't see it, or as a normal file in your phone's storage that you can copy to a computer.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 11a4 4 0 0 1 8 0v2a6 6 0 0 1-1 3.5M12 11v3a8 8 0 0 1-2 5M5.5 9a7 7 0 0 1 13 0"/></svg></div><h3>Quick lock</h3><p>Leaving the app covers the vault at once. Fingerprint or a pattern opens it again until the auto-lock time runs out. (Android)</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg></div><h3>You choose where it lives</h3><p>Inside the app, where other apps can't see it, or as a normal file you pick. Starden warns you if that place is a cloud sync folder.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></div><h3>Optional recovery key</h3><p>Afraid of forgetting your passwords? Make a recovery key for a vault and keep it on paper. It is off unless you turn it on.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M3 3l18 18"/></svg></div><h3>No screenshots</h3><p>Screenshots and screen recording are blocked while Starden is open, and floating windows of other apps are hidden over your vault. (Android)</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20 7L9 18l-5-5"/><path d="M4 4h6M14 20h6"/></svg></div><h3>Repairs small damage</h3><p>An integrity check finds damaged files, the vault repairs small damage by itself, and whatever can still be read can be saved.</p></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></div><h3>Hidden vault</h3><p>A second, separate space inside the same file, with its own passwords. Starden never shows whether one exists.<span class="pro-tag">PRO</span></p></div>
   </div>
 </div></section>
 
 <section id="screens" style="padding-top:0"><div class="wrap">
-  <div class="head"><p class="eyebrow">A look inside</p><h2>Clear words, no surprises.</h2><p>Every choice says what it means for your files before you make it.</p></div>
-  <ul class="shots">
-    <li><figure><img src="assets/create.webp" alt="Create a vault: name, protection level and where the vault is kept" width="400" height="850" loading="lazy"><figcaption>Create a vault</figcaption></figure></li>
-    <li><figure><img src="assets/settings.webp" alt="Settings: change passwords, hidden vault, quick lock and auto-lock" width="400" height="850" loading="lazy"><figcaption>Settings</figcaption></figure></li>
-    <li><figure><img src="assets/pro.webp" alt="Pro: pay once, keep it, no subscription" width="400" height="850" loading="lazy"><figcaption>Pro, paid once</figcaption></figure></li>
+  <div class="head"><p class="eyebrow">A look inside</p><h2>Clear words, no surprises.</h2><p>Every choice says what it means for your files before you make it. These are the screens of version 1.2 for Android.</p></div>
+  <ul class="gallery">
+    <li><img src="assets/shot-1.webp" alt="Starden on Android: An open vault" width="540" height="960" loading="lazy"></li>
+    <li><img src="assets/shot-2.webp" alt="Starden on Android: Create a vault" width="540" height="960" loading="lazy"></li>
+    <li><img src="assets/shot-3.webp" alt="Starden on Android: Three passwords, one screen" width="540" height="960" loading="lazy"></li>
+    <li><img src="assets/shot-4.webp" alt="Starden on Android: Photos, videos and PDFs inside" width="540" height="960" loading="lazy"></li>
+    <li><img src="assets/shot-5.webp" alt="Starden on Android: Copy or move in" width="540" height="960" loading="lazy"></li>
+    <li><img src="assets/shot-6.webp" alt="Starden on Android: Settings and quick lock" width="540" height="960" loading="lazy"></li>
+    <li><img src="assets/shot-7.webp" alt="Starden on Android: Works offline" width="540" height="960" loading="lazy"></li>
+    <li><img src="assets/shot-8.webp" alt="Starden on Android: A wrong password" width="540" height="960" loading="lazy"></li>
   </ul>
 </div></section>
 
@@ -203,7 +217,8 @@ footer a{color:var(--muted)}
     <div class="plan"><h3>Free</h3><p class="price">Every security feature, nothing to pay</p><ul>
       <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>1, 2 or 3 passwords on the app's own keyboard</li>
       <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Double encryption, no internet permission</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Quick lock with fingerprint or pattern</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Optional recovery key</li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Quick lock with fingerprint or pattern (Android)</li>
       <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Photo, video, sound, PDF and text viewers</li>
       <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>Copy or move files in, take them out</li>
       <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>500 MB in each vault</li>
@@ -218,10 +233,10 @@ footer a{color:var(--muted)}
       <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Themes</b> <span>· Pure black, Ember and Daylight</span></div></li>
       <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Auto-lock from 1 to 30 minutes</b> <span>· your choice</span></div></li>
       <li class="sep">No subscription</li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Keep it forever</b> <span>· one payment through Google Play, no Starden account</span></div></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><div><b>Keep it forever</b> <span>· one payment in the store, no Starden account, works offline afterwards</span></div></li>
     </ul></div>
   </div>
-  <p class="note">Starden isn't released yet, so the price will be shown in the Play Store at release. The size limit is only checked when adding files: whatever is in a vault can always be opened and taken out, with or without Pro.</p>
+  <p class="note">Pro is bought once per platform: through Google Play on Android and through the Microsoft Store on Windows. Vault files work on all of them. The Linux version is free. Prices are shown in the store. The size limit is only checked when adding files: whatever is in a vault can always be opened and taken out, with or without Pro.</p>
 </div></section>
 
 <section id="honest"><div class="wrap">
@@ -236,18 +251,20 @@ footer a{color:var(--muted)}
     <div class="no"><h3>Not a cure for</h3><ul>
       <li>Someone watching you type your password.</li>
       <li>A phone that is already taken over by malware with system rights.</li>
-      <li>Forgotten passwords: there is no reset and no back door, so keep them safe.</li>
+      <li>Forgotten passwords: there is no reset and no back door. Only an optional recovery key, if you made one, can help.</li>
       <li>A lost phone with the only copy: save a copy of your vault somewhere else.</li>
+      <li>A careful examiner: someone who compares copies of the vault file from different days can suspect a hidden vault.</li>
     </ul></div>
   </div>
 </div></section>
 
 <section class="faq" id="help" style="padding-top:0"><div class="wrap">
   <div class="head"><p class="eyebrow">Questions</p><h2>Common questions</h2></div>
-  <details><summary>When can I download it?</summary><p>Not yet. Starden is in development and still has to be tested on real phones. When it is on Google Play, the button at the top of this page will work.</p></details>
-  <details><summary>What happens if I forget my passwords?</summary><p>The vault stays locked. There is no account, no server and no recovery key, which is exactly why nobody else can open it either.</p></details>
-  <details><summary>Does it need an account or the internet?</summary><p>No. There is no sign-up, and the app does not have permission to use the internet. Buying Pro happens inside the Google Play Store app.</p></details>
-  <details><summary>Will there be a Windows version?</summary><p>Yes, it is planned. It will open the same <code>.starden</code> vault files, so you can move a vault between phone and PC.</p></details>
+  <details><summary>When can I download it?</summary><p>Soon. The Android app is in closed testing on Google Play and version 1.2 is with Google for review. The Windows app is in Microsoft Store certification. When either goes public, its button at the top of this page will work.</p></details>
+  <details><summary>What happens if I forget my passwords?</summary><p>The vault stays locked. There is no account and no server, so nobody can reset them. If you turned on the optional recovery key for that vault, it opens the vault and lets you set new passwords. Keep it somewhere safe: whoever has it can open the vault.</p></details>
+  <details><summary>Does it need an account or the internet?</summary><p>No. There is no sign-up, and the app does not have permission to use the internet. Buying Pro happens inside the Google Play or Microsoft Store app.</p></details>
+  <details><summary>Is there a Windows or Linux version?</summary><p>Yes. The Windows app is in Microsoft Store certification, and a free Linux version (with Red Hat 9 and newer as the main target) is ready. Both open the same <code>.starden</code> vault files as the phone. On the PC you type passwords with your own keyboard, with a screen keyboard one click away. Quick lock with fingerprint or pattern is only on Android.</p></details>
+  <details><summary>Should I update on every device?</summary><p>Yes. Once version 1.2 has used a vault, older versions can't open it any more, so update the app everywhere you use that vault.</p></details>
   <details><summary>Can I lose files when moving them into the vault?</summary><p>Move only deletes an original after the vault has stored its copy and read it back to check it. If something goes wrong, the original stays where it was.</p></details>
 </div></section>
 
