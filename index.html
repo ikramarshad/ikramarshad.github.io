@@ -80,6 +80,14 @@ header p{color:var(--muted);font-size:1.15rem;max-width:34em;margin:18px 0 0}
 .title .vicon{border-radius:14px}
 @media (prefers-color-scheme:dark){.app.vault{--c:#7dd3fc}}
 
+.app.tool-big{--c:#5b3fb5;--tint:#14121e}
+.app.tool-big.ld{--c:#0e6b5a}
+.tool-big .art{background:#111118;display:flex;align-items:center;justify-content:center}
+.tool-big .art img{position:static;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+.ld .art{background:#1e1e2e}
+.ld .art img{object-position:left top}
+.termicon{width:56px;height:56px;border-radius:14px;flex:none;background:#1e1e2e;color:#a6e3a1;display:grid;place-items:center;font:700 1.15rem ui-monospace,monospace}
+@media (prefers-color-scheme:dark){.app.tool-big{--c:#b9a7ff}.app.tool-big.ld{--c:#6cd3b4}}
 .oss{padding-bottom:40px}
 .oss .head{max-width:640px;margin-bottom:26px}
 .oss h2,.spon h2{font-family:var(--serif);font-size:clamp(1.8rem,3.6vw,2.4rem);line-height:1.1;margin:0}
@@ -110,11 +118,43 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
 <body>
 <header class="wrap">
   <p class="eyebrow">Ikram Arshad · Schatz</p>
-  <h1>Small, useful apps for everyday life and small business.</h1>
-  <p>Built to keep things simple and your data in your hands. Pick an app to learn more, or scroll down for <a href="#open-source">free open-source tools</a>.</p>
+  <h1>Useful apps and tools that keep your data in your hands.</h1>
+  <p>A private vault, a video editor, an offline Linux expert and apps for everyday life and small business. Most work fully offline. Scroll down for <a href="#open-source">more free tools</a>.</p>
 </header>
 
 <main class="wrap apps">
+  <a class="app vault" href="starden/">
+    <div class="art" aria-hidden="true">
+      <img src="starden/assets/screen-1.webp" alt="" loading="lazy">
+      <img class="face" src="starden/assets/star-eyes.webp" alt="" loading="lazy">
+      <img src="starden/assets/screen-3.webp" alt="" loading="lazy">
+      <img src="starden/assets/screen-6.webp" alt="" loading="lazy">
+    </div>
+    <div class="body">
+      <div class="title"><img class="vicon" src="starden/assets/logo.svg" alt=""><div><h2>Starden</h2><small>Encrypted photo &amp; file vault · Android &amp; Windows</small></div></div>
+      <p>Keeps photos, videos and files locked in one encrypted file. One, two or three passwords, typed on its own keyboard. Works fully offline, with an optional recovery key. Free, with Pro as a one-time payment.</p>
+      <ul class="tags"><li>Testing on Google Play</li><li>In Microsoft Store review</li><li>Free download for Linux</li></ul>
+      <span class="go">See Starden</span>
+    </div>
+  </a>
+  <a class="app tool-big ve" href="https://github.com/ikramarshad/video_editor">
+    <div class="art" aria-hidden="true"><img src="img/tools/video-editor.webp" alt="" loading="lazy"></div>
+    <div class="body">
+      <div class="title"><img src="img/tools/video-editor-icon.png" alt=""><div><h2>Video Editor</h2><small>Subtitles &amp; audio for reels · Windows</small></div></div>
+      <p>Offline editor for short videos: subtitles from speech in about 100 languages (Roman Urdu too) with word-by-word reel captions, audio extraction, and quieter or removed background music. GPU or CPU.</p>
+      <ul class="tags"><li>Free download</li><li>Open source (MIT)</li><li>Version 1.3.2</li></ul>
+      <span class="go">Get Video Editor</span>
+    </div>
+  </a>
+  <a class="app tool-big ld" href="https://github.com/ikramarshad/linux_doctor">
+    <div class="art" aria-hidden="true"><img src="img/tools/linux-doctor.webp" alt="" loading="lazy"></div>
+    <div class="body">
+      <div class="title"><span class="termicon">&gt;_</span><div><h2>Linux Doctor</h2><small>Offline Linux expert · Terminal</small></div></div>
+      <p>Paste an error and it explains why it happened and how to fix it, step by step. Ask in plain words and get the commands for your distro, across 27 distros. No internet, no AI model.</p>
+      <ul class="tags"><li>Free</li><li>Open source (MIT)</li><li>Red Hat 6 to 10, Ubuntu, Alpine…</li></ul>
+      <span class="go">Get Linux Doctor</span>
+    </div>
+  </a>
   <a class="app ledger" href="apna-khata/">
     <div class="art" aria-hidden="true">
       <img src="img/en/03-sabz.webp" alt="" loading="lazy">
@@ -127,7 +167,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
       <span class="go">See Apna Khata</span>
     </div>
   </a>
-
   <a class="app nest" href="nearby-nest/">
     <div class="art" aria-hidden="true">
       <img src="nearby-nest/assets/windows.webp" alt="" loading="lazy">
@@ -154,33 +193,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
       <span class="go">See Frame Pro</span>
     </div>
   </a>
-  <a class="app vault" href="starden/">
-    <div class="art" aria-hidden="true">
-      <img src="starden/assets/screen-1.webp" alt="" loading="lazy">
-      <img class="face" src="starden/assets/star-eyes.webp" alt="" loading="lazy">
-      <img src="starden/assets/screen-3.webp" alt="" loading="lazy">
-      <img src="starden/assets/screen-6.webp" alt="" loading="lazy">
-    </div>
-    <div class="body">
-      <div class="title"><img class="vicon" src="starden/assets/logo.svg" alt=""><div><h2>Starden</h2><small>Encrypted photo &amp; file vault · Android &amp; Windows</small></div></div>
-      <p>Keeps photos, videos and files locked in one encrypted file. One, two or three passwords, typed on its own keyboard. Works fully offline, with an optional recovery key. Free, with Pro as a one-time payment.</p>
-      <ul class="tags"><li>Testing on Google Play</li><li>In Microsoft Store review</li><li>Free download for Linux</li></ul>
-      <span class="go">See Starden</span>
-    </div>
-  </a>
 </main>
 
 <section class="wrap oss" id="open-source">
-  <div class="head"><p class="eyebrow">Free and open</p><h2>Tools anyone can use.</h2><p>Free apps, developer tools and browser extensions, with full instructions on GitHub.</p></div>
+  <div class="head"><p class="eyebrow">Free and open</p><h2>More free tools.</h2><p>Developer tools and browser extensions, with full instructions on GitHub.</p></div>
   <ul class="tools">
     <li class="tool"><span class="k">Agent Skill</span><h3>codeshield</h3><p>Opt-in protection against bots and scrapers for apps you own: owner key, honeypots, decoy tarpit, rotating selectors and more. You pick from a menu.</p><div class="links"><a href="https://github.com/ikramarshad/codeshield">GitHub</a></div></li>
     <li class="tool"><span class="k">Agent Skill</span><h3>Code Tree Explorer</h3><p>Turns a codebase into an interactive tree diagram that starts at the entry point and explains every function in plain words. One offline HTML file.</p><div class="links"><a href="https://ikramarshad.github.io/code-tree-explorer/examples/site-guard/site-guard-code-tree.html">Live demo</a><a href="https://github.com/ikramarshad/code-tree-explorer">GitHub</a></div></li>
-    <li class="tool"><span class="k">Terminal tool</span><h3>Linux Doctor</h3><p>An offline Linux expert: paste an error and get the fix step by step, ask in plain words and get the commands for your distro. 27 distros, no internet, no AI model.</p><div class="links"><a href="https://github.com/ikramarshad/linux_doctor">GitHub</a></div></li>
-    <li class="tool"><span class="k">Windows app</span><h3>Video Editor</h3><p>Offline editor for short videos and reels: subtitles from speech in about 100 languages (Roman Urdu too), audio extraction, and quieter or removed background music. GPU or CPU.</p><div class="links"><a href="https://github.com/ikramarshad/video_editor/releases/latest">Download for Windows</a><a href="https://github.com/ikramarshad/video_editor">GitHub</a></div></li>
+    <li class="tool"><span class="k">Linux app</span><h3>Starden for Linux</h3><p>The free Linux version of Starden: photos and files in one encrypted vault, offline. Packages for Red Hat 9+, Debian and Ubuntu, and a command-line version.</p><div class="links"><a href="https://github.com/ikramarshad/starden-linux">GitHub</a><a href="starden/">About Starden</a></div></li>
     <li class="tool"><span class="k">Chrome extension</span><h3>Site Guard</h3><p>Blocks risky things websites try in your browser first, such as miners, password leaks and keyloggers, then asks you and remembers per site.</p><div class="links"><a href="https://github.com/ikramarshad/site-guard">GitHub</a><a href="https://ikramarshad.github.io/site-guard-test/">Test page</a></div></li>
     <li class="tool"><span class="k">Chrome extension</span><h3>Click Guard</h3><p>Warns you before a deceptive click: a “Close” that is really an ad, a link whose text lies about where it goes, popunders and hijacked links.</p><div class="links"><a href="https://github.com/ikramarshad/click-guard">GitHub</a></div></li>
     <li class="tool"><span class="k">Chrome extension</span><h3>API Call Logger</h3><p>Records every API call a page makes (fetch, XHR, GraphQL, WebSocket, SSE) and lets you search, inspect, resend and export them. Secrets masked by default.</p><div class="links"><a href="https://github.com/ikramarshad/api-call-logger">GitHub</a></div></li>
-    <li class="tool"><span class="k">Linux app</span><h3>Starden for Linux</h3><p>The free Linux version of Starden: photos and files in one encrypted vault, offline. Packages for Red Hat 9+, Debian and Ubuntu, and a command-line version.</p><div class="links"><a href="https://github.com/ikramarshad/starden-linux">GitHub</a><a href="starden/">About Starden</a></div></li>
   </ul>
 </section>
 
