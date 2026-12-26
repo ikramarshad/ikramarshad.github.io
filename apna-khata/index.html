@@ -9,13 +9,13 @@
 <meta property="og:description" content="Udhaar yaad rakhna ab aapka kaam nahi. Free on Google Play. Offline, no account.">
 <meta property="og:image" content="https://ikramarshad.github.io/img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f6b45">
+<meta name="theme-color" content="#111a16">
 <link rel="icon" href="../img/ak-icon-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f6f1e6;--card:#fffdf8;--ink:#1b2a22;--muted:#5d6a62;--rule:#e3dccb;--sabz:#0f6b45;--mint:#e4f2ea;--red:#b3261e;--serif:"Fraunces",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--ur:"Noto Nastaliq Urdu",serif}
+:root{color-scheme:dark;--paper:#111a16;--card:#18241e;--ink:#e4ece6;--muted:#9db0a5;--rule:#26352d;--sabz:#4cc28d;--btn:#1d8a5a;--mint:#173528;--red:#f28b82;--serif:"Fraunces",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--ur:"Noto Nastaliq Urdu",serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);padding-bottom:84px}
 a{color:inherit}
@@ -37,18 +37,18 @@ html[lang=ur] .hide-ur{display:none}
 .lang{margin-inline-start:auto;display:flex;gap:2px;background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:3px;direction:ltr;flex:none}
 .lang button{border:0;background:none;font:500 .8rem var(--sans);padding:4px 10px;border-radius:99px;color:var(--muted);cursor:pointer}
 .lang button.u{font-family:var(--ur);font-size:.85rem;line-height:1.3;padding:2px 10px 6px}
-.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lang button[aria-pressed=true]{background:var(--btn);color:#fff}
 @media(max-width:400px){.lang button{padding:4px 7px}.lang button.u{padding:2px 7px 6px}}
-.install{display:inline-flex;align-items:center;justify-content:center;background:var(--sabz);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:9px 16px;white-space:nowrap}
+.install{display:inline-flex;align-items:center;justify-content:center;background:var(--btn);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:9px 16px;white-space:nowrap}
 .bar .install{display:none}
 @media(min-width:860px){.bar .install{display:inline-flex}}
 /* play button */
-.play{display:flex;align-items:center;justify-content:center;gap:12px;background:#111;color:#fff;text-decoration:none;border-radius:14px;padding:13px 22px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);direction:ltr;font-family:var(--sans)}
+.play{display:flex;align-items:center;justify-content:center;gap:12px;background:#050806;border:1px solid #33463b;color:#fff;text-decoration:none;border-radius:14px;padding:13px 22px;box-shadow:0 14px 30px -14px rgba(0,0,0,.6);direction:ltr;font-family:var(--sans)}
 .play svg{width:30px;height:30px;flex:none}
 .play span{display:flex;flex-direction:column;line-height:1.05;font-size:1.35rem;font-weight:600}
 .play small{font-size:.66rem;letter-spacing:.08em;font-weight:500;opacity:.85}
 /* hero */
-.hero{background:radial-gradient(120% 70% at 80% 0,#dcefe4 0,transparent 60%),repeating-linear-gradient(var(--paper) 0 31px,var(--rule) 31px 32px)}
+.hero{background:radial-gradient(120% 70% at 80% 0,#1a3a2c 0,transparent 60%),repeating-linear-gradient(var(--paper) 0 31px,var(--rule) 31px 32px)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:40px;padding-bottom:44px}
 .chip{display:inline-flex;gap:8px;align-items:center;background:var(--mint);color:var(--sabz);font-weight:600;font-size:.82rem;border-radius:99px;padding:5px 12px}
 h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.2rem,6.4vw,3.6rem);line-height:1.04;margin:14px 0 10px;letter-spacing:-.01em}
@@ -59,8 +59,9 @@ h1 em{font-style:normal;color:var(--sabz)}
 .trust{display:flex;flex-wrap:wrap;gap:6px 16px;margin:16px 0 0;padding:0;list-style:none;font-size:.95rem;font-weight:500}
 .trust li::before{content:"✓ ";color:var(--sabz);font-weight:700}
 .stage{position:relative;height:560px;direction:ltr}
-.phone{position:absolute;width:250px;aspect-ratio:1024/2220;border-radius:34px;border:9px solid #141a17;background:#141a17;overflow:hidden;box-shadow:0 30px 60px -24px rgba(20,40,30,.55)}
-.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone{position:absolute;width:250px;aspect-ratio:1024/2220;border-radius:34px;border:9px solid #050806;background:#050806;outline:1px solid #2c3d33;overflow:hidden;box-shadow:0 30px 60px -24px rgba(20,40,30,.55)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.9)}
+.shots img{filter:brightness(.9)}
 .stage .p1{left:8%;top:40px;transform:rotate(-5deg)}
 .stage .p2{right:4%;top:0;transform:rotate(4deg);z-index:2}
 .bubble{position:absolute;z-index:3;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:8px 14px;font-weight:600;box-shadow:0 14px 30px -16px rgba(0,0,0,.35);font-size:.95rem;line-height:1.45}
@@ -81,7 +82,7 @@ h2{font-family:var(--serif);font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.1
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
 .step{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:20px}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sabz);color:#fff;font:700 1rem var(--sans);margin-bottom:10px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--btn);color:#fff;font:700 1rem var(--sans);margin-bottom:10px}
 .step b{display:block;font-size:1.08rem}.step span{color:var(--muted);font-size:.95rem}
 @media(max-width:700px){.steps{grid-template-columns:1fr}}
 /* videos */
@@ -89,7 +90,7 @@ h2{font-family:var(--serif);font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.1
 .video{position:relative;display:block;width:100%;border:0;padding:0;border-radius:18px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 26px 50px -28px rgba(20,40,30,.6)}
 .video.wide{aspect-ratio:16/9}.video.tall{aspect-ratio:9/16;max-width:300px;margin:0 auto}
 .video img{width:100%;height:100%;object-fit:cover;display:block}
-.video .pb{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--sabz);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.video .pb{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:var(--btn);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4)}
 .video .pb svg{width:28px;height:28px;fill:#fff;margin-left:4px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vcap{margin:10px 0 0;color:var(--muted);font-size:.92rem;text-align:center}
@@ -119,7 +120,7 @@ h2{font-family:var(--serif);font-size:clamp(1.7rem,4.6vw,2.4rem);line-height:1.1
 .newlist li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--sabz)}
 @media(max-width:640px){.newlist{grid-template-columns:1fr}}
 /* privacy */
-.safe{background:var(--ink);color:#eef3ef}
+.safe{background:#0b120f;color:#eef3ef;border-block:1px solid var(--rule)}
 .safe .eyebrow{color:#7fd3a6}.safe .head p{color:#b9c6bd}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .grid4 div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px}
@@ -134,7 +135,7 @@ summary::after{content:"+";color:var(--sabz);font:600 1.3rem/1 var(--sans)}
 details[open] summary::after{content:"–"}
 details p{color:var(--muted);margin:8px 0 0}
 /* final */
-.final{text-align:center;background:radial-gradient(80% 90% at 50% 0,#dcefe4,transparent 70%)}
+.final{text-align:center;background:radial-gradient(80% 90% at 50% 0,#1a3a2c,transparent 70%)}
 .final img{width:96px;height:96px;border-radius:24px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
 .final .play{max-width:320px;margin:18px auto 0}
 .final p{color:var(--muted);margin:6px 0 0}
@@ -172,7 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
     <ul class="trust"><li data-t="t1">Bilkul free</li><li data-t="t2">Internet ke baghair</li><li data-t="t3">Koi login nahi</li><li data-t="t4">6 zabaanein</li></ul>
   </div>
   <div class="stage" aria-hidden="true">
-    <div class="phone p1"><img src="../img/app/home.webp" alt=""></div>
+    <div class="phone p1"><img src="../img/app/dark.webp" alt=""></div>
     <div class="phone p2"><img src="../img/app/ali.webp" alt=""></div>
     <div class="bubble b1"><span data-t="bb1">Ali bhai se Rs 5,000</span><small data-t="bb1s">lene hain · yaad dilayein?</small></div>
     <div class="bubble b2"><span data-t="bb2">Jeb mein: Rs 22,520</span><small data-t="bb2s">Online: Rs 466,650</small></div>
