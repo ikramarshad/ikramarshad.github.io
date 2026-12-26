@@ -57,12 +57,14 @@ nav .links a:hover{color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;flex-direction:column;padding:11px 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:.98rem;line-height:1.3}
 .btn small{font-weight:400;font-size:.8rem;opacity:.85}
+.btn.primary{background:linear-gradient(90deg,var(--mint),var(--cyan));color:#06231b}
 .btn.ghost{border:1.5px solid var(--rule);color:var(--ink);background:var(--card)}
 .btn[aria-disabled="true"]{cursor:default;background:color-mix(in srgb,var(--mint) 12%,var(--card));color:var(--mint);border:1.5px dashed color-mix(in srgb,var(--mint) 45%,transparent)}
 .status{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px;max-width:34em}
 .status li{display:flex;gap:12px;align-items:baseline;font-size:.93rem;color:var(--muted)}
 .status b{flex:none;width:76px;color:var(--ink);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
 .status li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 20%,transparent);align-self:center}
+.status li.live::before{background:var(--mint);box-shadow:0 0 0 4px color-mix(in srgb,var(--mint) 20%,transparent)}
 .gallery{list-style:none;margin:0;padding:0 0 14px;display:grid;grid-auto-flow:column;grid-auto-columns:230px;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}
 .gallery li{scroll-snap-align:start}
 .gallery img{border-radius:18px;border:1px solid var(--rule)}
@@ -151,19 +153,20 @@ footer a{color:var(--muted)}
 
 <header class="hero"><div class="wrap">
   <div>
-    <p class="eyebrow">Encrypted vault · Android &amp; Windows · Coming soon</p>
+    <p class="eyebrow">Encrypted vault · Android, Windows &amp; Linux</p>
     <h1>Your private photos and files, in one locked file.</h1>
     <p class="lead">Starden keeps photos, videos and documents inside a single encrypted vault file. Open it with one, two or three passwords, typed on its own keyboard. Works fully offline: no ads, no account, no tracking.</p>
     <div class="cta">
       <a class="btn" aria-disabled="true">Google Play<small>In closed testing</small></a>
       <a class="btn" aria-disabled="true">Microsoft Store<small>In review</small></a>
+      <a class="btn primary" href="https://github.com/ikramarshad/starden-linux#which-download">Linux<small>Free download</small></a>
           </div>
     <ul class="status">
-      <li><b>Android</b> Version 1.2 is with Google for review. Testers already use 1.1.</li>
-      <li><b>Windows</b> Version 1.0.1 is in Microsoft Store certification.</li>
-      <li><b>Linux</b> Free. Its page is <a href="https://github.com/ikramarshad/starden-linux">on GitHub</a>; the downloads are being added.</li>
+      <li><b>Android</b> <span>Version 1.2 is with Google for review. Testers already use 1.1.</span></li>
+      <li><b>Windows</b> <span>Version 1.0.1 is in Microsoft Store certification.</span></li>
+      <li class="live"><b>Linux</b> <span>Version 1.0.1 is free to <a href="https://github.com/ikramarshad/starden-linux#which-download">download on GitHub</a>: .rpm, .deb and .tar.gz.</span></li>
     </ul>
-    <p class="note">Not public in any store yet. Vault files are the same everywhere, so a vault made on the phone opens on the PC. <a href="#plans">See Starden Pro</a>, pay once, no subscription.</p>
+    <p class="note">Not public in any store yet; the free Linux version is out. Vault files are the same everywhere, so a vault made on the phone opens on the PC. <a href="#plans">See Starden Pro</a>, pay once, no subscription.</p>
   </div>
   <div class="phones">
     <img class="back" src="assets/screen-1.webp" alt="An open Starden vault with folders, documents and photos" width="376" height="769">
@@ -263,7 +266,7 @@ footer a{color:var(--muted)}
   <details><summary>When can I download it?</summary><p>Soon. The Android app is in closed testing on Google Play and version 1.2 is with Google for review. The Windows app is in Microsoft Store certification. When either goes public, its button at the top of this page will work.</p></details>
   <details><summary>What happens if I forget my passwords?</summary><p>The vault stays locked. There is no account and no server, so nobody can reset them. If you turned on the optional recovery key for that vault, it opens the vault and lets you set new passwords. Keep it somewhere safe: whoever has it can open the vault.</p></details>
   <details><summary>Does it need an account or the internet?</summary><p>No. There is no sign-up, and the app does not have permission to use the internet. Buying Pro happens inside the Google Play or Microsoft Store app.</p></details>
-  <details><summary>Is there a Windows or Linux version?</summary><p>Yes. The Windows app is in Microsoft Store certification, and a free Linux version (with Red Hat 9 and newer as the main target) has <a href="https://github.com/ikramarshad/starden-linux">its page on GitHub</a>, where the downloads are being added. Both open the same <code>.starden</code> vault files as the phone. On the PC you type passwords with your own keyboard, with a screen keyboard one click away. Quick lock with fingerprint or pattern is only on Android.</p></details>
+  <details><summary>Is there a Windows or Linux version?</summary><p>Yes. The Windows app is in Microsoft Store certification, and a free Linux version (with Red Hat 9 and newer as the main target) can be <a href="https://github.com/ikramarshad/starden-linux#which-download">downloaded free from GitHub</a>, as .rpm, .deb or a portable .tar.gz, with a command-line version for servers. Both open the same <code>.starden</code> vault files as the phone. On the PC you type passwords with your own keyboard, with a screen keyboard one click away. Quick lock with fingerprint or pattern is only on Android.</p></details>
   <details><summary>Should I update on every device?</summary><p>Yes. Once version 1.2 has used a vault, older versions can't open it any more, so update the app everywhere you use that vault.</p></details>
   <details><summary>Can I lose files when moving them into the vault?</summary><p>Move only deletes an original after the vault has stored its copy and read it back to check it. If something goes wrong, the original stays where it was.</p></details>
 </div></section>
