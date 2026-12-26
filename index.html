@@ -18,7 +18,7 @@
 <script>
   // Old links like /#open-source or /#sponsor land on the matching part of the portfolio.
   (function () {
-    var map = { '#open-source': '#reel', '#sponsor': '#credits' };
+    var map = { '#open-source': '#tools' };
     var h = location.hash;
     location.replace('/portfolio/' + (map[h] || h || '') + location.search);
   })();
